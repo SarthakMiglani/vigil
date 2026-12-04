@@ -98,3 +98,7 @@ kb/ato_playbook.md          rules R1–R8
 ```
 
 Synthetic data only. Not a production fraud system.
+
+## License
+
+Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE). Copyright 2026 Sarthak Miglani.
