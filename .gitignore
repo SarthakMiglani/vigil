@@ -1,0 +1,15 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pgdata/
+.DS_Store
+
+# generated: rebuild with python -m vigil.sim (deterministic)
+data/worlds/
+
+# run outputs: regenerate with vigil.evaluate / vigil.run; keep the published results
+out/*
+!out/evaluation.json
+!out/cloud_metrics.json
+!out/cloud_selflearning.json

@@ -1,0 +1,61 @@
+{
+ "w5_00864": {
+  "decision": "hold",
+  "confidence": 0.85,
+  "rationale": "A device used in four confirmed incidents (dev_acct_0023_b849) tried this account yesterday, and the 05:11 call reuses the kiosk-SIM pretext from ato_07. Hold the phone change.",
+  "evidence": [
+   "device:dev_acct_0023_b849",
+   "ato_07"
+  ],
+  "reviewer": "Claude (offline review of cached brief)"
+ },
+ "w5_01196": {
+  "decision": "hold",
+  "confidence": 0.8,
+  "rationale": "Two devices linked to confirmed incidents tried this account's password in the last 12 days. A security-question phone change must wait for strong verification.",
+  "evidence": [
+   "device:dev_acct_0023_b849",
+   "device:fp_falcon_00"
+  ],
+  "reviewer": "Claude (offline review of cached brief)"
+ },
+ "w5_01638": {
+  "decision": "step_up",
+  "confidence": 0.65,
+  "rationale": "Generic travel wording; the account's recent logins come from its own devices and there is no direct attacker contact. App push.",
+  "evidence": [],
+  "reviewer": "Claude (offline review of cached brief)"
+ },
+ "w5_01809": {
+  "decision": "step_up",
+  "confidence": 0.7,
+  "rationale": "Generic travel wording, steady genuine activity, no attacker contact on this account. App push.",
+  "evidence": [],
+  "reviewer": "Claude (offline review of cached brief)"
+ },
+ "w5_01864": {
+  "decision": "hold",
+  "confidence": 0.7,
+  "rationale": "Wording closely matches a confirmed ring's distinctive email-provider script (ato_06, 0.75), verified only by security questions. Hold until in-app verification.",
+  "evidence": [
+   "ato_06"
+  ],
+  "reviewer": "Claude (offline review of cached brief)"
+ },
+ "w5_01988": {
+  "decision": "hold",
+  "confidence": 0.85,
+  "rationale": "Ring device fp_falcon_11 tried this account's password yesterday; today's late-night phone change by chat is likely the next step. Hold.",
+  "evidence": [
+   "device:fp_falcon_11"
+  ],
+  "reviewer": "Claude (offline review of cached brief)"
+ },
+ "w5_02017": {
+  "decision": "hold",
+  "confidence": 0.6,
+  "rationale": "A never-seen browser logged in and paid a new payee minutes before this phone change. Each step could be innocent, but together they warrant holding the change until strong verification.",
+  "evidence": [],
+  "reviewer": "Claude (offline review of cached brief)"
+ }
+}

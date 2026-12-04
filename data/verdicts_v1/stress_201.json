@@ -1,0 +1,70 @@
+{
+ "w201_00041": {
+  "decision": "step_up",
+  "confidence": 0.7,
+  "rationale": "Work-to-personal email move with no other signals on the account. App push.",
+  "evidence": [],
+  "reviewer": "Claude (offline review of cached brief)"
+ },
+ "w201_00938": {
+  "decision": "hold",
+  "confidence": 0.75,
+  "rationale": "Ring device fp_falcon_01 attempted a login eight days ago; a weakly verified phone change now should wait for strong verification.",
+  "evidence": [
+   "device:fp_falcon_01"
+  ],
+  "reviewer": "Claude (offline review of cached brief)"
+ },
+ "w201_01154": {
+  "decision": "freeze",
+  "confidence": 0.85,
+  "rationale": "This account was attacked by fp_falcon_01 twice and by a device tied to confirmed incidents; now a never-seen browser on a VPN address adds a new payee two minutes after logging in. Freeze before money moves.",
+  "evidence": [
+   "device:fp_falcon_01",
+   "device:dev_acct_0007_b531"
+  ],
+  "reviewer": "Claude (offline review of cached brief)"
+ },
+ "w201_01694": {
+  "decision": "hold",
+  "confidence": 0.75,
+  "rationale": "Second support call in four days, a new device enrolled three days ago, and ring device fp_falcon_11 tried the password the same day. Hold the phone change.",
+  "evidence": [
+   "device:fp_falcon_11"
+  ],
+  "reviewer": "Claude (offline review of cached brief)"
+ },
+ "w201_02073": {
+  "decision": "step_up",
+  "confidence": 0.65,
+  "rationale": "The earlier weak change was 20 days ago and the account behaves normally since. App push.",
+  "evidence": [],
+  "reviewer": "Claude (offline review of cached brief)"
+ },
+ "w201_02076": {
+  "decision": "hold",
+  "confidence": 0.8,
+  "rationale": "The wording matches confirmed ring pretexts (ato_02 at 0.77) and ring device fp_falcon_11 tried this account a week ago. Hold the email change.",
+  "evidence": [
+   "ato_02",
+   "device:fp_falcon_11"
+  ],
+  "reviewer": "Claude (offline review of cached brief)"
+ },
+ "w201_02322": {
+  "decision": "step_up",
+  "confidence": 0.6,
+  "rationale": "The only prior signal is a weak change 24 days ago, with genuine activity since. App push.",
+  "evidence": [],
+  "reviewer": "Claude (offline review of cached brief)"
+ },
+ "w201_02463": {
+  "decision": "hold",
+  "confidence": 0.75,
+  "rationale": "Ring device fp_falcon_11 attempted a login a week ago; hold this weakly verified phone change.",
+  "evidence": [
+   "device:fp_falcon_11"
+  ],
+  "reviewer": "Claude (offline review of cached brief)"
+ }
+}

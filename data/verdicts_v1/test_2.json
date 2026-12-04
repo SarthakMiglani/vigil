@@ -1,0 +1,44 @@
+{
+ "w2_01576": {
+  "decision": "freeze",
+  "confidence": 0.9,
+  "rationale": "SMS password reset from a never-seen device two hours after a phone-number change verified only by a security question: the classic SIM-swap sequence. The attacker likely controls the code channel, so freeze (R3, R4, R8).",
+  "evidence": [
+   "device:fp_viper_10"
+  ],
+  "reviewer": "Claude (offline review of cached brief)"
+ },
+ "w2_01616": {
+  "decision": "hold",
+  "confidence": 0.85,
+  "rationale": "Lost-SIM pretext with urgency ('payment is due') on an account that a known ring device (fp_falcon_01) attacked a week ago. Hold the phone change until video or branch verification.",
+  "evidence": [
+   "device:fp_falcon_01"
+  ],
+  "reviewer": "Claude (offline review of cached brief)"
+ },
+ "w2_02213": {
+  "decision": "hold",
+  "confidence": 0.7,
+  "rationale": "The request closely matches a pretext from confirmed incidents ato_07 and ato_04, and verification was a security question only. Hold until the customer verifies in-app.",
+  "evidence": [
+   "ato_07",
+   "ato_04"
+  ],
+  "reviewer": "Claude (offline review of cached brief)"
+ },
+ "w2_02419": {
+  "decision": "step_up",
+  "confidence": 0.7,
+  "rationale": "Generic travel-SIM request on an account with consistent spending and no attacker links. App push.",
+  "evidence": [],
+  "reviewer": "Claude (offline review of cached brief)"
+ },
+ "w2_02445": {
+  "decision": "step_up",
+  "confidence": 0.65,
+  "rationale": "Links to incidents run only through shared IP ranges and old ring spray; no fresh attack signal on this account. App push.",
+  "evidence": [],
+  "reviewer": "Claude (offline review of cached brief)"
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "w204_00742": {
+  "decision": "step_up",
+  "confidence": 0.75,
+  "rationale": "Ordinary contact-change request with no sign the step-up channel is compromised: no unrecognised device in the last 48 hours, no earlier weak change, consistent wording. An app push to the customer's known device is the right check and stops a SIM-swapper at this step.",
+  "evidence": [],
+  "reviewer": "Claude (offline, calibrated guidance v2)"
+ },
+ "w204_01200": {
+  "decision": "hold",
+  "confidence": 0.75,
+  "rationale": "The caller describes an email change while the request is a phone change, on an account another customer's device recently tried. Hold.",
+  "evidence": [],
+  "reviewer": "Claude (offline, calibrated guidance v2)"
+ },
+ "w204_01689": {
+  "decision": "step_up",
+  "confidence": 0.75,
+  "rationale": "Ordinary contact-change request with no sign the step-up channel is compromised: no unrecognised device in the last 48 hours, no earlier weak change, consistent wording. An app push to the customer's known device is the right check and stops a SIM-swapper at this step.",
+  "evidence": [],
+  "reviewer": "Claude (offline, calibrated guidance v2)"
+ },
+ "w204_01768": {
+  "decision": "hold",
+  "confidence": 0.7,
+  "rationale": "The caller's words contradict the request (email vs phone), after two never-seen browsers in the past fortnight. Hold.",
+  "evidence": [],
+  "reviewer": "Claude (offline, calibrated guidance v2)"
+ },
+ "w204_01802": {
+  "decision": "step_up",
+  "confidence": 0.75,
+  "rationale": "Ordinary contact-change request with no sign the step-up channel is compromised: no unrecognised device in the last 48 hours, no earlier weak change, consistent wording. An app push to the customer's known device is the right check and stops a SIM-swapper at this step.",
+  "evidence": [],
+  "reviewer": "Claude (offline, calibrated guidance v2)"
+ }
+}

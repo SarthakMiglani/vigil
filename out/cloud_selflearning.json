@@ -1,0 +1,73 @@
+{
+ "before": {
+  "pct": 0,
+  "potential_pct": 100,
+  "searches": 43,
+  "high": 0
+ },
+ "after": {
+  "pct": 0,
+  "potential_pct": 100,
+  "searches": 43,
+  "high": 0
+ },
+ "fixed": [
+  {
+   "wording": "I'm travelling for work and bought a local SIM, can you add this number for OTPs",
+   "searches": 12,
+   "classified_as": "known_good",
+   "genuine_accounts": 12,
+   "attacked_accounts": 1,
+   "outcome": "improved",
+   "before": {
+    "run_no": null,
+    "band": "low",
+    "best_score": 0.4528,
+    "source": "baseline"
+   },
+   "after": {
+    "run_no": 1,
+    "band": "mid",
+    "best_score": 0.5944
+   }
+  },
+  {
+   "wording": "I'm closing my old work email, please move my login email to my personal one.",
+   "searches": 6,
+   "classified_as": "known_good",
+   "genuine_accounts": 11,
+   "attacked_accounts": 3,
+   "outcome": "improved",
+   "before": {
+    "run_no": null,
+    "band": "low",
+    "best_score": 0.4301,
+    "source": "baseline"
+   },
+   "after": {
+    "run_no": 1,
+    "band": "mid",
+    "best_score": 0.6348
+   }
+  },
+  {
+   "wording": "Got a new phone number after moving cities, can you update my contact details?",
+   "searches": 5,
+   "classified_as": "known_good",
+   "genuine_accounts": 4,
+   "attacked_accounts": 3,
+   "outcome": "improved",
+   "before": {
+    "run_no": null,
+    "band": "low",
+    "best_score": 0.348,
+    "source": "baseline"
+   },
+   "after": {
+    "run_no": 1,
+    "band": "mid",
+    "best_score": 0.5724
+   }
+  }
+ ]
+}

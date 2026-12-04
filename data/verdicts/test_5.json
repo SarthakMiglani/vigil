@@ -1,0 +1,51 @@
+{
+ "w5_00864": {
+  "decision": "step_up",
+  "confidence": 0.75,
+  "rationale": "Ordinary contact-change request with no sign the step-up channel is compromised: no unrecognised device in the last 48 hours, no earlier weak change, consistent wording. An app push to the customer's known device is the right check and stops a SIM-swapper at this step.",
+  "evidence": [],
+  "reviewer": "Claude (offline, calibrated guidance v2)"
+ },
+ "w5_01196": {
+  "decision": "step_up",
+  "confidence": 0.75,
+  "rationale": "Ordinary contact-change request with no sign the step-up channel is compromised: no unrecognised device in the last 48 hours, no earlier weak change, consistent wording. An app push to the customer's known device is the right check and stops a SIM-swapper at this step.",
+  "evidence": [],
+  "reviewer": "Claude (offline, calibrated guidance v2)"
+ },
+ "w5_01638": {
+  "decision": "step_up",
+  "confidence": 0.75,
+  "rationale": "Ordinary contact-change request with no sign the step-up channel is compromised: no unrecognised device in the last 48 hours, no earlier weak change, consistent wording. An app push to the customer's known device is the right check and stops a SIM-swapper at this step.",
+  "evidence": [],
+  "reviewer": "Claude (offline, calibrated guidance v2)"
+ },
+ "w5_01809": {
+  "decision": "step_up",
+  "confidence": 0.75,
+  "rationale": "Ordinary contact-change request with no sign the step-up channel is compromised: no unrecognised device in the last 48 hours, no earlier weak change, consistent wording. An app push to the customer's known device is the right check and stops a SIM-swapper at this step.",
+  "evidence": [],
+  "reviewer": "Claude (offline, calibrated guidance v2)"
+ },
+ "w5_01864": {
+  "decision": "step_up",
+  "confidence": 0.75,
+  "rationale": "Ordinary contact-change request with no sign the step-up channel is compromised: no unrecognised device in the last 48 hours, no earlier weak change, consistent wording. An app push to the customer's known device is the right check and stops a SIM-swapper at this step.",
+  "evidence": [],
+  "reviewer": "Claude (offline, calibrated guidance v2)"
+ },
+ "w5_01988": {
+  "decision": "step_up",
+  "confidence": 0.75,
+  "rationale": "Ordinary contact-change request with no sign the step-up channel is compromised: no unrecognised device in the last 48 hours, no earlier weak change, consistent wording. An app push to the customer's known device is the right check and stops a SIM-swapper at this step.",
+  "evidence": [],
+  "reviewer": "Claude (offline, calibrated guidance v2)"
+ },
+ "w5_02017": {
+  "decision": "hold",
+  "confidence": 0.7,
+  "rationale": "A never-seen browser logged in and paid a new payee 20 minutes before the call; that device could approve an app push, so the push is not a safe check. Hold.",
+  "evidence": [],
+  "reviewer": "Claude (offline, calibrated guidance v2)"
+ }
+}

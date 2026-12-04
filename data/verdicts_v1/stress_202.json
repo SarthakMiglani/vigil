@@ -1,0 +1,62 @@
+{
+ "w202_00205": {
+  "decision": "step_up",
+  "confidence": 0.7,
+  "rationale": "Generic travel-SIM request; recent activity is the customer's own device paying a payee they just added. App push.",
+  "evidence": [],
+  "reviewer": "Claude (offline review of cached brief)"
+ },
+ "w202_00701": {
+  "decision": "step_up",
+  "confidence": 0.65,
+  "rationale": "Generic request on an account with consistent large transfers from its own devices; no attacker contact on this account. App push.",
+  "evidence": [],
+  "reviewer": "Claude (offline review of cached brief)"
+ },
+ "w202_00857": {
+  "decision": "step_up",
+  "confidence": 0.7,
+  "rationale": "Carrier-switch request with steady genuine activity and no attacker links. App push.",
+  "evidence": [],
+  "reviewer": "Claude (offline review of cached brief)"
+ },
+ "w202_01547": {
+  "decision": "hold",
+  "confidence": 0.6,
+  "rationale": "Second weakly verified phone change in a week, after a password reset from a then-new device. Probably the customer, but hold until verified on a channel a SIM-swapper cannot reach.",
+  "evidence": [],
+  "reviewer": "Claude (offline review of cached brief)"
+ },
+ "w202_01577": {
+  "decision": "step_up",
+  "confidence": 0.7,
+  "rationale": "Generic request from an account with weeks of steady logins on one device. App push.",
+  "evidence": [],
+  "reviewer": "Claude (offline review of cached brief)"
+ },
+ "w202_01663": {
+  "decision": "hold",
+  "confidence": 0.75,
+  "rationale": "Ring device fp_falcon_11 tried this account a week ago, followed by a password reset and a contact change; a further weakly verified phone change should wait for strong verification.",
+  "evidence": [
+   "device:fp_falcon_11"
+  ],
+  "reviewer": "Claude (offline review of cached brief)"
+ },
+ "w202_01929": {
+  "decision": "hold",
+  "confidence": 0.85,
+  "rationale": "Repeated pressure on this account: a weak phone change plus an SMS reset from a new device (risk 0.88), a ring device attempt (fp_falcon_11), a contact change, and now another phone change. Hold.",
+  "evidence": [
+   "device:fp_falcon_11"
+  ],
+  "reviewer": "Claude (offline review of cached brief)"
+ },
+ "w202_02229": {
+  "decision": "step_up",
+  "confidence": 0.7,
+  "rationale": "Generic request on an account with clean, consistent recent activity. App push.",
+  "evidence": [],
+  "reviewer": "Claude (offline review of cached brief)"
+ }
+}

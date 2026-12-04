@@ -1,0 +1,25 @@
+{
+ "w205_00352": {
+  "decision": "hold",
+  "confidence": 0.65,
+  "rationale": "The caller describes an email change while requesting a phone change, using wording close to ring script ato_02. Hold.",
+  "evidence": [
+   "ato_02"
+  ],
+  "reviewer": "Claude (offline review of cached brief)"
+ },
+ "w205_00531": {
+  "decision": "step_up",
+  "confidence": 0.7,
+  "rationale": "Generic request on an account with steady genuine payments and no attacker links. App push.",
+  "evidence": [],
+  "reviewer": "Claude (offline review of cached brief)"
+ },
+ "w205_00588": {
+  "decision": "hold",
+  "confidence": 0.6,
+  "rationale": "Second support call within 90 minutes pushing for a phone change, with nothing else on the account to vouch for the caller. Persistent callers are a social-engineering pattern; hold.",
+  "evidence": [],
+  "reviewer": "Claude (offline review of cached brief)"
+ }
+}

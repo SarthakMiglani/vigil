@@ -1,0 +1,58 @@
+{
+ "w201_00041": {
+  "decision": "step_up",
+  "confidence": 0.75,
+  "rationale": "Ordinary contact-change request with no sign the step-up channel is compromised: no unrecognised device in the last 48 hours, no earlier weak change, consistent wording. An app push to the customer's known device is the right check and stops a SIM-swapper at this step.",
+  "evidence": [],
+  "reviewer": "Claude (offline, calibrated guidance v2)"
+ },
+ "w201_00938": {
+  "decision": "step_up",
+  "confidence": 0.75,
+  "rationale": "Ordinary contact-change request with no sign the step-up channel is compromised: no unrecognised device in the last 48 hours, no earlier weak change, consistent wording. An app push to the customer's known device is the right check and stops a SIM-swapper at this step.",
+  "evidence": [],
+  "reviewer": "Claude (offline, calibrated guidance v2)"
+ },
+ "w201_01154": {
+  "decision": "hold",
+  "confidence": 0.8,
+  "rationale": "A new payee added two minutes after a login from a brand-new browser on a VPN address, on an account known ring devices have tried. Hold the payee until strong verification.",
+  "evidence": [],
+  "reviewer": "Claude (offline, calibrated guidance v2)"
+ },
+ "w201_01694": {
+  "decision": "step_up",
+  "confidence": 0.75,
+  "rationale": "Ordinary contact-change request with no sign the step-up channel is compromised: no unrecognised device in the last 48 hours, no earlier weak change, consistent wording. An app push to the customer's known device is the right check and stops a SIM-swapper at this step.",
+  "evidence": [],
+  "reviewer": "Claude (offline, calibrated guidance v2)"
+ },
+ "w201_02073": {
+  "decision": "step_up",
+  "confidence": 0.75,
+  "rationale": "Ordinary contact-change request with no sign the step-up channel is compromised: no unrecognised device in the last 48 hours, no earlier weak change, consistent wording. An app push to the customer's known device is the right check and stops a SIM-swapper at this step.",
+  "evidence": [],
+  "reviewer": "Claude (offline, calibrated guidance v2)"
+ },
+ "w201_02076": {
+  "decision": "step_up",
+  "confidence": 0.75,
+  "rationale": "Ordinary contact-change request with no sign the step-up channel is compromised: no unrecognised device in the last 48 hours, no earlier weak change, consistent wording. An app push to the customer's known device is the right check and stops a SIM-swapper at this step.",
+  "evidence": [],
+  "reviewer": "Claude (offline, calibrated guidance v2)"
+ },
+ "w201_02322": {
+  "decision": "step_up",
+  "confidence": 0.75,
+  "rationale": "Ordinary contact-change request with no sign the step-up channel is compromised: no unrecognised device in the last 48 hours, no earlier weak change, consistent wording. An app push to the customer's known device is the right check and stops a SIM-swapper at this step.",
+  "evidence": [],
+  "reviewer": "Claude (offline, calibrated guidance v2)"
+ },
+ "w201_02463": {
+  "decision": "step_up",
+  "confidence": 0.75,
+  "rationale": "Ordinary contact-change request with no sign the step-up channel is compromised: no unrecognised device in the last 48 hours, no earlier weak change, consistent wording. An app push to the customer's known device is the right check and stops a SIM-swapper at this step.",
+  "evidence": [],
+  "reviewer": "Claude (offline, calibrated guidance v2)"
+ }
+}

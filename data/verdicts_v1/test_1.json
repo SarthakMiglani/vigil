@@ -1,0 +1,40 @@
+{
+ "w1_00273": {
+  "decision": "step_up",
+  "confidence": 0.7,
+  "rationale": "Weakly verified email change with mild urgency, but no other signals on the account and no links to known attackers. An in-app push to the customer's known device is enough.",
+  "evidence": [],
+  "reviewer": "Claude (offline review of cached brief)"
+ },
+ "w1_01575": {
+  "decision": "step_up",
+  "confidence": 0.75,
+  "rationale": "Ordinary travel-SIM request; the only earlier signal is a phone the customer has used normally for weeks. Confirm with an in-app push rather than inconvenience them.",
+  "evidence": [],
+  "reviewer": "Claude (offline review of cached brief)"
+ },
+ "w1_01995": {
+  "decision": "hold",
+  "confidence": 0.8,
+  "rationale": "This account received failed logins from known ring devices fp_falcon_00 and fp_falcon_10 in the last 11 days, so its password is likely in an attacker's list. A phone change verified only by a security question must wait for strong verification (R3, R8).",
+  "evidence": [
+   "device:fp_falcon_10",
+   "device:fp_falcon_00"
+  ],
+  "reviewer": "Claude (offline review of cached brief)"
+ },
+ "w1_02267": {
+  "decision": "step_up",
+  "confidence": 0.7,
+  "rationale": "The earlier network alert was cleared by the customer and the account shows recent genuine hotel spending, so the travel-SIM request fits their story. An app push suffices.",
+  "evidence": [],
+  "reviewer": "Claude (offline review of cached brief)"
+ },
+ "w1_02544": {
+  "decision": "step_up",
+  "confidence": 0.7,
+  "rationale": "Busy multi-device account with consistent large transfers and no attacker links; the travel-SIM request alone does not justify more than an app push.",
+  "evidence": [],
+  "reviewer": "Claude (offline review of cached brief)"
+ }
+}

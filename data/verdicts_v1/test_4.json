@@ -1,0 +1,45 @@
+{
+ "w4_00893": {
+  "decision": "hold",
+  "confidence": 0.8,
+  "rationale": "Ring device fp_falcon_01 tried this account's password four days ago, and the request reuses a confirmed ring's email-provider pretext. Hold the change until strong verification.",
+  "evidence": [
+   "device:fp_falcon_01",
+   "ato_03"
+  ],
+  "reviewer": "Claude (offline review of cached brief)"
+ },
+ "w4_01258": {
+  "decision": "step_up",
+  "confidence": 0.65,
+  "rationale": "Carrier-switch request on an account with steady genuine activity; attacker links run through other accounts only. App push.",
+  "evidence": [],
+  "reviewer": "Claude (offline review of cached brief)"
+ },
+ "w4_01608": {
+  "decision": "hold",
+  "confidence": 0.8,
+  "rationale": "Ring device fp_falcon_10 attempted a login a week ago; a phone change verified only by a security question now could hand the code channel to the ring.",
+  "evidence": [
+   "device:fp_falcon_10"
+  ],
+  "reviewer": "Claude (offline review of cached brief)"
+ },
+ "w4_01646": {
+  "decision": "hold",
+  "confidence": 0.7,
+  "rationale": "Login from a never-seen browser an hour before a phone change, with wording matching ring pretexts (ato_03, ato_07). Hold until the customer verifies through a channel the caller cannot control.",
+  "evidence": [
+   "ato_03",
+   "ato_07"
+  ],
+  "reviewer": "Claude (offline review of cached brief)"
+ },
+ "w4_02334": {
+  "decision": "step_up",
+  "confidence": 0.7,
+  "rationale": "Generic travel-SIM request with a clean recent history on the customer's usual device. App push.",
+  "evidence": [],
+  "reviewer": "Claude (offline review of cached brief)"
+ }
+}

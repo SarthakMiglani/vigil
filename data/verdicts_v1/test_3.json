@@ -1,0 +1,25 @@
+{
+ "w3_01365": {
+  "decision": "step_up",
+  "confidence": 0.65,
+  "rationale": "The pretext match is on generic wording genuine customers also use, and the account's large transfers fit its normal pattern. No direct attacker contact. App push, not a freeze.",
+  "evidence": [],
+  "reviewer": "Claude (offline review of cached brief)"
+ },
+ "w3_01701": {
+  "decision": "hold",
+  "confidence": 0.75,
+  "rationale": "A device tied to three confirmed incidents (fp_lone_9) tried to log in to this account ten days ago. A weakly verified phone change now should wait for strong verification.",
+  "evidence": [
+   "device:fp_lone_9"
+  ],
+  "reviewer": "Claude (offline review of cached brief)"
+ },
+ "w3_02415": {
+  "decision": "step_up",
+  "confidence": 0.6,
+  "rationale": "Ring spray on this account was over three weeks ago with no follow-up, and the wording is generic. App push.",
+  "evidence": [],
+  "reviewer": "Claude (offline review of cached brief)"
+ }
+}

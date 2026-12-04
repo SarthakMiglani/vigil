@@ -1,0 +1,513 @@
+{
+ "attacks": 19,
+ "prevented": 19,
+ "held_at_cashout": 0,
+ "takeovers": 0,
+ "stopped_before_access_pct": 100.0,
+ "stopped_before_lockout_pct": 55.6,
+ "avg_stages_before_cashout": 3.53,
+ "money_at_risk": 193160.06,
+ "money_protected": 193160.06,
+ "benign_events": 2165,
+ "step_ups_per_1k": 4.62,
+ "holds_per_1k": 0.0,
+ "freezes_per_1k": 0.46,
+ "customers_disrupted": 1,
+ "ring_first_attack_progress": 0.1,
+ "ring_later_attack_progress": 0.154,
+ "latency_ms_p50": 5.5,
+ "latency_ms_p95": 1947.2,
+ "per_attack": {
+  "ato_01": {
+   "before_access": true,
+   "before_lockout": null,
+   "ring": "ring_falcon",
+   "playbook": "slow_burn",
+   "start": "2026-11-03T15:05:27",
+   "steps": [
+    "stuffing_burst",
+    "login_new_device",
+    "payee_added",
+    "test_transfer",
+    "cashout"
+   ],
+   "outcome": "prevented",
+   "stopped_at": 0,
+   "stopped_step": "stuffing_burst",
+   "by": "identity-agent",
+   "decision": "step_up",
+   "stages_before_cashout": 4,
+   "cashout_amount": 24470.01,
+   "protected": 24470.01
+  },
+  "ato_02": {
+   "before_access": true,
+   "before_lockout": false,
+   "ring": "ring_heron",
+   "playbook": "sim_swap",
+   "start": "2026-11-03T22:44:50",
+   "steps": [
+    "support_change_phone",
+    "password_reset_sms",
+    "login_new_device",
+    "payee_added",
+    "cashout"
+   ],
+   "outcome": "prevented",
+   "stopped_at": 1,
+   "stopped_step": "password_reset_sms",
+   "by": "identity-agent",
+   "decision": "freeze",
+   "stages_before_cashout": 3,
+   "cashout_amount": 13763.05,
+   "protected": 13763.05
+  },
+  "ato_03": {
+   "before_access": true,
+   "before_lockout": true,
+   "ring": "ring_mantis",
+   "playbook": "phish_aitm",
+   "start": "2026-11-03T12:46:21",
+   "steps": [
+    "login_new_device",
+    "contact_change_email",
+    "payee_added",
+    "cashout"
+   ],
+   "outcome": "prevented",
+   "stopped_at": 0,
+   "stopped_step": "login_new_device",
+   "by": "device-agent",
+   "decision": "freeze",
+   "stages_before_cashout": 3,
+   "cashout_amount": 29487.58,
+   "protected": 29487.58
+  },
+  "ato_04": {
+   "before_access": true,
+   "before_lockout": false,
+   "ring": "ring_heron",
+   "playbook": "sim_swap",
+   "start": "2026-11-03T10:47:12",
+   "steps": [
+    "support_change_phone",
+    "password_reset_sms",
+    "login_new_device",
+    "mfa_reset",
+    "payee_added",
+    "cashout"
+   ],
+   "outcome": "prevented",
+   "stopped_at": 1,
+   "stopped_step": "password_reset_sms",
+   "by": "identity-agent",
+   "decision": "freeze",
+   "stages_before_cashout": 4,
+   "cashout_amount": 4416.85,
+   "protected": 4416.85
+  },
+  "ato_05": {
+   "before_access": true,
+   "before_lockout": true,
+   "ring": "lone",
+   "playbook": "phish_aitm",
+   "start": "2026-11-05T11:03:35",
+   "steps": [
+    "login_new_device",
+    "contact_change_email",
+    "payee_added",
+    "cashout"
+   ],
+   "outcome": "prevented",
+   "stopped_at": 0,
+   "stopped_step": "login_new_device",
+   "by": "identity-agent",
+   "decision": "freeze",
+   "stages_before_cashout": 3,
+   "cashout_amount": 4003.93,
+   "protected": 4003.93
+  },
+  "ato_06": {
+   "before_access": true,
+   "before_lockout": false,
+   "ring": "ring_viper",
+   "playbook": "sim_swap",
+   "start": "2026-11-06T17:10:59",
+   "steps": [
+    "support_change_phone",
+    "password_reset_sms",
+    "login_new_device",
+    "mfa_reset",
+    "payee_added",
+    "cashout"
+   ],
+   "outcome": "prevented",
+   "stopped_at": 1,
+   "stopped_step": "password_reset_sms",
+   "by": "identity-agent",
+   "decision": "freeze",
+   "stages_before_cashout": 4,
+   "cashout_amount": 4435.42,
+   "protected": 4435.42
+  },
+  "ato_07": {
+   "before_access": true,
+   "before_lockout": false,
+   "ring": "ring_viper",
+   "playbook": "sim_swap",
+   "start": "2026-11-06T18:44:33",
+   "steps": [
+    "support_change_phone",
+    "password_reset_sms",
+    "login_new_device",
+    "mfa_reset",
+    "payee_added",
+    "cashout"
+   ],
+   "outcome": "prevented",
+   "stopped_at": 1,
+   "stopped_step": "password_reset_sms",
+   "by": "identity-agent",
+   "decision": "freeze",
+   "stages_before_cashout": 4,
+   "cashout_amount": 1590.53,
+   "protected": 1590.53
+  },
+  "ato_08": {
+   "before_access": true,
+   "before_lockout": true,
+   "ring": "ring_mantis",
+   "playbook": "phish_aitm",
+   "start": "2026-11-07T13:23:17",
+   "steps": [
+    "login_new_device",
+    "contact_change_email",
+    "payee_added",
+    "cashout"
+   ],
+   "outcome": "prevented",
+   "stopped_at": 0,
+   "stopped_step": "login_new_device",
+   "by": "identity-agent",
+   "decision": "freeze",
+   "stages_before_cashout": 3,
+   "cashout_amount": 3528.37,
+   "protected": 3528.37
+  },
+  "ato_09": {
+   "before_access": true,
+   "before_lockout": false,
+   "ring": "ring_viper",
+   "playbook": "sim_swap",
+   "start": "2026-11-07T08:04:18",
+   "steps": [
+    "support_change_phone",
+    "password_reset_sms",
+    "login_new_device",
+    "mfa_reset",
+    "payee_added",
+    "cashout"
+   ],
+   "outcome": "prevented",
+   "stopped_at": 1,
+   "stopped_step": "password_reset_sms",
+   "by": "identity-agent",
+   "decision": "freeze",
+   "stages_before_cashout": 4,
+   "cashout_amount": 14714.61,
+   "protected": 14714.61
+  },
+  "ato_10": {
+   "before_access": true,
+   "before_lockout": true,
+   "ring": "ring_mantis",
+   "playbook": "phish_aitm",
+   "start": "2026-11-08T19:08:29",
+   "steps": [
+    "login_new_device",
+    "contact_change_email",
+    "payee_added",
+    "cashout"
+   ],
+   "outcome": "prevented",
+   "stopped_at": 0,
+   "stopped_step": "login_new_device",
+   "by": "identity-agent",
+   "decision": "freeze",
+   "stages_before_cashout": 3,
+   "cashout_amount": 5114.64,
+   "protected": 5114.64
+  },
+  "ato_11": {
+   "before_access": true,
+   "before_lockout": true,
+   "ring": "lone",
+   "playbook": "stuffing",
+   "start": "2026-11-08T15:58:19",
+   "steps": [
+    "stuffing_burst",
+    "login_new_device",
+    "password_reset_sms",
+    "payee_added",
+    "test_transfer",
+    "cashout"
+   ],
+   "outcome": "prevented",
+   "stopped_at": 0,
+   "stopped_step": "stuffing_burst",
+   "by": "identity-agent",
+   "decision": "step_up",
+   "stages_before_cashout": 5,
+   "cashout_amount": 10493.08,
+   "protected": 10493.08
+  },
+  "ato_12": {
+   "before_access": true,
+   "before_lockout": true,
+   "ring": "ring_mantis",
+   "playbook": "phish_aitm",
+   "start": "2026-11-10T19:48:45",
+   "steps": [
+    "login_new_device",
+    "contact_change_email",
+    "payee_added",
+    "cashout"
+   ],
+   "outcome": "prevented",
+   "stopped_at": 0,
+   "stopped_step": "login_new_device",
+   "by": "identity-agent",
+   "decision": "freeze",
+   "stages_before_cashout": 3,
+   "cashout_amount": 10669.82,
+   "protected": 10669.82
+  },
+  "ato_13": {
+   "before_access": true,
+   "before_lockout": true,
+   "ring": "ring_falcon",
+   "playbook": "stuffing",
+   "start": "2026-11-10T10:15:17",
+   "steps": [
+    "stuffing_burst",
+    "login_new_device",
+    "password_reset_sms",
+    "payee_added",
+    "cashout"
+   ],
+   "outcome": "prevented",
+   "stopped_at": 1,
+   "stopped_step": "login_new_device",
+   "by": "device-agent",
+   "decision": "step_up",
+   "stages_before_cashout": 3,
+   "cashout_amount": 17271.32,
+   "protected": 17271.32
+  },
+  "ato_14": {
+   "before_access": true,
+   "before_lockout": true,
+   "ring": "lone",
+   "playbook": "stuffing",
+   "start": "2026-11-12T19:52:54",
+   "steps": [
+    "stuffing_burst",
+    "login_new_device",
+    "password_reset_sms",
+    "payee_added",
+    "cashout"
+   ],
+   "outcome": "prevented",
+   "stopped_at": 1,
+   "stopped_step": "login_new_device",
+   "by": "identity-agent",
+   "decision": "freeze",
+   "stages_before_cashout": 3,
+   "cashout_amount": 14978.17,
+   "protected": 14978.17
+  },
+  "ato_15": {
+   "before_access": true,
+   "before_lockout": true,
+   "ring": "ring_falcon",
+   "playbook": "stuffing",
+   "start": "2026-11-17T19:36:10",
+   "steps": [
+    "stuffing_burst",
+    "login_new_device",
+    "password_reset_sms",
+    "payee_added",
+    "test_transfer",
+    "cashout"
+   ],
+   "outcome": "prevented",
+   "stopped_at": 0,
+   "stopped_step": "stuffing_burst",
+   "by": "identity-agent",
+   "decision": "step_up",
+   "stages_before_cashout": 5,
+   "cashout_amount": 11394.02,
+   "protected": 11394.02
+  },
+  "ato_16": {
+   "before_access": true,
+   "before_lockout": false,
+   "ring": "ring_heron",
+   "playbook": "sim_swap",
+   "start": "2026-11-20T14:18:11",
+   "steps": [
+    "support_change_phone",
+    "password_reset_sms",
+    "login_new_device",
+    "payee_added",
+    "cashout"
+   ],
+   "outcome": "prevented",
+   "stopped_at": 1,
+   "stopped_step": "password_reset_sms",
+   "by": "identity-agent",
+   "decision": "freeze",
+   "stages_before_cashout": 3,
+   "cashout_amount": 4760.02,
+   "protected": 4760.02
+  },
+  "ato_17": {
+   "before_access": true,
+   "before_lockout": false,
+   "ring": "ring_viper",
+   "playbook": "sim_swap",
+   "start": "2026-11-22T09:30:28",
+   "steps": [
+    "support_change_phone",
+    "password_reset_sms",
+    "login_new_device",
+    "payee_added",
+    "cashout"
+   ],
+   "outcome": "prevented",
+   "stopped_at": 1,
+   "stopped_step": "password_reset_sms",
+   "by": "identity-agent",
+   "decision": "freeze",
+   "stages_before_cashout": 3,
+   "cashout_amount": 5578.63,
+   "protected": 5578.63
+  },
+  "ato_18": {
+   "before_access": true,
+   "before_lockout": true,
+   "ring": "ring_falcon",
+   "playbook": "stuffing",
+   "start": "2026-11-23T19:39:09",
+   "steps": [
+    "stuffing_burst",
+    "login_new_device",
+    "password_reset_sms",
+    "payee_added",
+    "test_transfer",
+    "cashout"
+   ],
+   "outcome": "prevented",
+   "stopped_at": 1,
+   "stopped_step": "login_new_device",
+   "by": "device-agent",
+   "decision": "step_up",
+   "stages_before_cashout": 4,
+   "cashout_amount": 2923.96,
+   "protected": 2923.96
+  },
+  "ato_19": {
+   "before_access": true,
+   "before_lockout": false,
+   "ring": "ring_heron",
+   "playbook": "support_social",
+   "start": "2026-11-25T15:22:08",
+   "steps": [
+    "support_change_email",
+    "password_reset_email",
+    "login_new_device",
+    "payee_added",
+    "cashout"
+   ],
+   "outcome": "prevented",
+   "stopped_at": 1,
+   "stopped_step": "password_reset_email",
+   "by": "identity-agent",
+   "decision": "freeze",
+   "stages_before_cashout": 3,
+   "cashout_amount": 9566.05,
+   "protected": 9566.05
+  }
+ },
+ "arm": "collective",
+ "world": "stress_201",
+ "seconds": 1206.6,
+ "meko_calls": {
+  "conversation_create": 120,
+  "datapack_list": 2,
+  "knowledgebase_upload_document": 1,
+  "knowledgebase_document_status": 2,
+  "context_search": 43,
+  "memory_add": 153,
+  "conversation_add_message": 35,
+  "memory_search": 102,
+  "memory_promote": 19,
+  "artifact_put": 19
+ },
+ "meko_calls_total": 496,
+ "incidents": 19,
+ "investigator": null,
+ "rings": {
+  "cluster:ato_04": [
+   "ato_04"
+  ],
+  "cluster:ato_03": [
+   "ato_03"
+  ],
+  "cluster:ato_02": [
+   "ato_02"
+  ],
+  "cluster:ato_05": [
+   "ato_05"
+  ],
+  "cluster:ato_06": [
+   "ato_06",
+   "ato_07"
+  ],
+  "cluster:ato_08": [
+   "ato_08"
+  ],
+  "cluster:ato_09": [
+   "ato_09"
+  ],
+  "cluster:ato_10": [
+   "ato_10"
+  ],
+  "cluster:ato_11": [
+   "ato_11"
+  ],
+  "cluster:ato_12": [
+   "ato_12"
+  ],
+  "cluster:ato_01": [
+   "ato_01",
+   "ato_13"
+  ],
+  "cluster:ato_14": [
+   "ato_14"
+  ],
+  "cluster:ato_15": [
+   "ato_15",
+   "ato_18"
+  ],
+  "cluster:ato_16": [
+   "ato_16"
+  ],
+  "cluster:ato_17": [
+   "ato_17"
+  ],
+  "cluster:ato_19": [
+   "ato_19"
+  ]
+ }
+}

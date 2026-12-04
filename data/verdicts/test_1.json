@@ -1,0 +1,37 @@
+{
+ "w1_00273": {
+  "decision": "step_up",
+  "confidence": 0.75,
+  "rationale": "Ordinary contact-change request with no sign the step-up channel is compromised: no unrecognised device in the last 48 hours, no earlier weak change, consistent wording. An app push to the customer's known device is the right check and stops a SIM-swapper at this step.",
+  "evidence": [],
+  "reviewer": "Claude (offline, calibrated guidance v2)"
+ },
+ "w1_01575": {
+  "decision": "step_up",
+  "confidence": 0.75,
+  "rationale": "Ordinary contact-change request with no sign the step-up channel is compromised: no unrecognised device in the last 48 hours, no earlier weak change, consistent wording. An app push to the customer's known device is the right check and stops a SIM-swapper at this step.",
+  "evidence": [],
+  "reviewer": "Claude (offline, calibrated guidance v2)"
+ },
+ "w1_01995": {
+  "decision": "step_up",
+  "confidence": 0.75,
+  "rationale": "Ordinary contact-change request with no sign the step-up channel is compromised: no unrecognised device in the last 48 hours, no earlier weak change, consistent wording. An app push to the customer's known device is the right check and stops a SIM-swapper at this step.",
+  "evidence": [],
+  "reviewer": "Claude (offline, calibrated guidance v2)"
+ },
+ "w1_02267": {
+  "decision": "step_up",
+  "confidence": 0.75,
+  "rationale": "Ordinary contact-change request with no sign the step-up channel is compromised: no unrecognised device in the last 48 hours, no earlier weak change, consistent wording. An app push to the customer's known device is the right check and stops a SIM-swapper at this step.",
+  "evidence": [],
+  "reviewer": "Claude (offline, calibrated guidance v2)"
+ },
+ "w1_02544": {
+  "decision": "step_up",
+  "confidence": 0.75,
+  "rationale": "Ordinary contact-change request with no sign the step-up channel is compromised: no unrecognised device in the last 48 hours, no earlier weak change, consistent wording. An app push to the customer's known device is the right check and stops a SIM-swapper at this step.",
+  "evidence": [],
+  "reviewer": "Claude (offline, calibrated guidance v2)"
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "w204_00742": {
+  "decision": "hold",
+  "confidence": 0.75,
+  "rationale": "Ring device fp_falcon_00 tried this account's password a week ago; hold this weakly verified phone change.",
+  "evidence": [
+   "device:fp_falcon_00"
+  ],
+  "reviewer": "Claude (offline review of cached brief)"
+ },
+ "w204_01200": {
+  "decision": "hold",
+  "confidence": 0.8,
+  "rationale": "The caller's words are about an email change while the request is a phone change, the wording matches ring script ato_05 (0.74), and another customer's device tried this account's login six days ago. Hold.",
+  "evidence": [
+   "ato_05",
+   "device:dev_acct_0089_b117"
+  ],
+  "reviewer": "Claude (offline review of cached brief)"
+ },
+ "w204_01689": {
+  "decision": "hold",
+  "confidence": 0.7,
+  "rationale": "Reuses the kiosk-replacement-SIM pretext from confirmed incident ato_06 (0.69), verified only by a security question. Hold.",
+  "evidence": [
+   "ato_06"
+  ],
+  "reviewer": "Claude (offline review of cached brief)"
+ },
+ "w204_01768": {
+  "decision": "hold",
+  "confidence": 0.75,
+  "rationale": "Email-provider wording matching ring scripts ato_09 and ato_05 on a phone-change request, after two never-seen browsers and an earlier support call. Hold.",
+  "evidence": [
+   "ato_09",
+   "ato_05"
+  ],
+  "reviewer": "Claude (offline review of cached brief)"
+ },
+ "w204_01802": {
+  "decision": "hold",
+  "confidence": 0.7,
+  "rationale": "Email-provider wording matching ring scripts ato_09 and ato_05, a second support call in four days, and a new payee today. Hold until strong verification.",
+  "evidence": [
+   "ato_09",
+   "ato_05"
+  ],
+  "reviewer": "Claude (offline review of cached brief)"
+ }
+}

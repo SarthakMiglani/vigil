@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vigil — a fraud team that remembers the attacker</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%2300a888'/><path d='M9 16l5 5 9-10' stroke='white' stroke-width='3' fill='none'/></svg>">
+<script src="https://unpkg.com/vis-network@9.1.9/standalone/umd/vis-network.min.js"></script>
+<style>
+:root {
+  color-scheme: dark;
+  --surface-0: #111111; --surface-1: #191919; --surface-2: #222222; --surface-3: #2a2a2a; --border: #2f2f2f;
+  --text-primary: #efefef; --text-secondary: #9c9c9c; --grid: #2c2c2c;
+  --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; --series-4: #d28e05;
+  --good: #0aac23; --warning: #fbb315; --serious: #f18a59; --critical: #dc3c3d;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--surface-0); color: var(--text-primary); font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; }
+a { color: var(--series-1); }
+code { background: var(--surface-3); padding: 1px 5px; border-radius: 4px; font-size: 12.5px; }
+header { display: flex; align-items: center; gap: 20px; padding: 12px 24px; border-bottom: 1px solid var(--border); background: rgba(25,25,25,.92); backdrop-filter: blur(6px); position: sticky; top: 0; z-index: 10; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand .logo { width: 26px; height: 26px; border-radius: 50%; background: var(--series-3); display: grid; place-items: center; font-weight: 800; color: #fff; font-size: 14px; }
+.brand h1 { font-size: 16px; margin: 0; } .brand small { color: var(--text-secondary); font-size: 12.5px; }
+nav { display: flex; gap: 2px; flex-wrap: wrap; }
+nav button { background: none; border: 0; color: var(--text-secondary); padding: 7px 11px; border-radius: 6px; cursor: pointer; font: inherit; font-size: 13.5px; }
+nav button.on, nav button:hover { background: var(--surface-2); color: var(--text-primary); }
+main { padding: 22px 24px 80px; max-width: 1440px; margin: 0 auto; }
+section { display: none; } section.on { display: block; animation: fade .18s ease; }
+@keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+h2 { font-size: 15px; margin: 26px 0 10px; } h3 { font-size: 12px; margin: 0 0 8px; color: var(--text-secondary); font-weight: 600; text-transform: uppercase; letter-spacing: .6px; }
+.grid { display: grid; gap: 14px; } .g4 { grid-template-columns: repeat(4, 1fr); } .g3 { grid-template-columns: repeat(3, 1fr); } .g2 { grid-template-columns: 1fr 1fr; }
+@media (max-width: 1100px) { .g4 { grid-template-columns: 1fr 1fr; } .g3 { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 720px) { .g4, .g3, .g2 { grid-template-columns: 1fr; } }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+.tile .big { font-size: 30px; font-weight: 700; margin: 2px 0; font-variant-numeric: tabular-nums; }
+.tile .sub { color: var(--text-secondary); font-size: 12.5px; }
+.tile .delta { font-size: 12px; color: var(--good); font-weight: 600; }
+.muted { color: var(--text-secondary); }
+.small { font-size: 12.5px; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); font-size: 13px; vertical-align: top; }
+th { color: var(--text-secondary); font-weight: 500; }
+.legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12.5px; color: var(--text-secondary); margin: 0 0 10px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.chart svg { width: 100%; height: auto; display: block; }
+.tip { position: fixed; pointer-events: none; background: #000; border: 1px solid var(--border); padding: 6px 9px; border-radius: 6px; font-size: 12px; display: none; z-index: 40; max-width: 320px; }
+.badge { display: inline-flex; align-items: center; gap: 5px; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; border: 1px solid currentColor; white-space: nowrap; }
+.d-allow { color: var(--good); } .d-step_up { color: var(--warning); } .d-hold { color: var(--serious); } .d-freeze { color: var(--critical); }
+.feed { max-height: 640px; overflow: auto; display: flex; flex-direction: column; gap: 8px; }
+.item { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; cursor: pointer; transition: border-color .12s; }
+.item:hover { border-color: #555; }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.truth { font-size: 11.5px; color: var(--text-secondary); border: 1px dashed #555; border-radius: 4px; padding: 0 5px; }
+.lanes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+@media (max-width: 720px) { .lanes { grid-template-columns: 1fr 1fr; } }
+.lane { background: var(--surface-2); border-radius: 8px; padding: 10px 12px; border: 1px solid var(--border); transition: border-color .3s, box-shadow .3s; }
+.lane.flash { border-color: var(--warning); box-shadow: 0 0 0 2px rgba(251,179,21,.18); }
+.lane b { font-size: 12px; color: var(--text-secondary); font-weight: 500; }
+.lane .n { font-size: 22px; font-weight: 700; }
+.chip { font-size: 11px; padding: 1px 6px; border-radius: 4px; background: var(--surface-3); color: var(--text-secondary); margin-right: 6px; white-space: nowrap; }
+.chip.shared_signal { color: var(--series-1); } .chip.known_attacker, .chip.known_tradecraft, .chip.playbook_floor { color: var(--series-2); }
+.chip.investigator { color: var(--series-4); } .chip.cleared_before { color: var(--good); }
+.drawer { position: fixed; right: 0; top: 0; bottom: 0; width: min(580px, 96vw); background: var(--surface-1); border-left: 1px solid var(--border); padding: 22px; overflow: auto; transform: translateX(100%); transition: transform .18s; z-index: 30; box-shadow: -20px 0 40px rgba(0,0,0,.35); }
+.drawer.on { transform: none; }
+.drawer .close { float: right; background: none; color: var(--text-secondary); border: 0; font-size: 22px; cursor: pointer; }
+.reason { background: var(--surface-2); border-left: 3px solid var(--series-3); padding: 10px 12px; border-radius: 6px; margin: 12px 0; }
+select, input, .btn { background: var(--surface-2); color: var(--text-primary); border: 1px solid var(--border); border-radius: 6px; padding: 7px 10px; font: inherit; }
+.btn { cursor: pointer; } .btn:hover { border-color: #555; } .btn.primary { background: var(--series-3); border-color: var(--series-3); color: #fff; font-weight: 600; }
+.btn.primary:disabled { opacity: .5; cursor: default; }
+.controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+#ringnet { height: 560px; background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; }
+.tl { display: flex; flex-direction: column; gap: 2px; max-height: 560px; overflow: auto; }
+.tl .e { display: grid; grid-template-columns: 96px 12px 150px 1fr auto; gap: 10px; padding: 5px 8px; border-radius: 6px; font-size: 12.5px; align-items: center; }
+.tl .e:hover { background: var(--surface-2); }
+.dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.ch-login { background: var(--series-1); } .ch-device { background: #9887ef; } .ch-account { background: var(--series-4); } .ch-support { background: #e24d8b; } .ch-payments { background: var(--series-3); }
+.hero { display: grid; grid-template-columns: 1.3fr 1fr; gap: 18px; align-items: center; margin-bottom: 18px; }
+@media (max-width: 900px) { .hero { grid-template-columns: 1fr; } }
+.hero h2 { font-size: 24px; margin: 0 0 8px; line-height: 1.25; }
+.hero p { color: var(--text-secondary); margin: 0; font-size: 14.5px; }
+.flow { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; font-size: 12.5px; }
+.flow span { background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px; padding: 4px 8px; }
+.flow b { color: var(--text-secondary); font-weight: 400; }
+/* attack replay */
+.atk { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+.atk .head { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; margin-bottom: 8px; }
+.steps { display: grid; gap: 3px; }
+.steps .r { display: grid; grid-template-columns: 150px repeat(var(--n), 1fr); gap: 3px; align-items: center; }
+.steps .lbl { font-size: 12px; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.steps .h { font-size: 11px; color: var(--text-secondary); text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cell { height: 22px; border-radius: 4px; background: var(--surface-2); position: relative; }
+.cell.done { background: repeating-linear-gradient(135deg, #5a2b2b, #5a2b2b 4px, #4a2424 4px, #4a2424 8px); }
+.cell.stop { outline: 2px solid currentColor; outline-offset: -2px; display: grid; place-items: center; font-size: 11px; font-weight: 700; }
+.cell.cash { box-shadow: inset 0 -2px 0 var(--critical); }
+.md h1 { font-size: 20px; } .md h2 { font-size: 16px; margin-top: 28px; border-top: 1px solid var(--border); padding-top: 18px; }
+.md blockquote { margin: 10px 0; padding: 8px 12px; border-left: 3px solid var(--series-3); background: var(--surface-2); border-radius: 6px; color: var(--text-primary); }
+.md li { margin: 3px 0; }
+.md table { margin: 10px 0; }
+.kv { display: grid; grid-template-columns: 180px 1fr; gap: 4px 12px; font-size: 13px; }
+.kv .k { color: var(--text-secondary); }
+.bar { height: 10px; border-radius: 5px; background: var(--surface-3); overflow: hidden; }
+.bar > i { display: block; height: 100%; border-radius: 5px; }
+.progress { height: 4px; background: var(--surface-3); border-radius: 2px; overflow: hidden; margin-top: 10px; }
+.progress > i { display: block; height: 100%; width: 0; background: var(--series-3); transition: width .3s; }
+.empty { padding: 26px; text-align: center; color: var(--text-secondary); }
+.explain { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; background: var(--surface-1); border: 1px solid var(--border); border-left: 3px solid var(--series-3); border-radius: 10px; margin-bottom: 16px; }
+.explain > div { padding: 12px 16px; font-size: 13px; color: var(--text-primary); }
+.explain > div + div { border-left: 1px solid var(--border); }
+.explain b.t { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .6px; color: var(--text-secondary); margin-bottom: 4px; }
+.explain .take { color: var(--text-primary); }
+@media (max-width: 900px) { .explain { grid-template-columns: 1fr; } .explain > div + div { border-left: 0; border-top: 1px solid var(--border); } }
+.term { border-bottom: 1px dotted var(--text-secondary); cursor: help; }
+.story { max-width: 1180px; margin: 0 auto; }
+.story h2.big { font-size: 28px; margin: 6px 0 6px; line-height: 1.2; }
+.story .lead { font-size: 16px; color: var(--text-secondary); max-width: 860px; margin: 0 0 26px; }
+.chapter { display: grid; grid-template-columns: 46px 1fr; gap: 14px; margin: 30px 0 8px; }
+.chapter .num { width: 38px; height: 38px; border-radius: 50%; background: var(--surface-2); border: 1px solid var(--border); display: grid; place-items: center; font-weight: 700; color: var(--series-3); }
+.chapter h3 { font-size: 13px; margin: 0; } .chapter h2 { font-size: 20px; margin: 2px 0 6px; } .chapter p { margin: 0; color: var(--text-secondary); max-width: 900px; }
+.attackline { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 14px; }
+@media (max-width: 900px) { .attackline { grid-template-columns: 1fr 1fr; } }
+.astep { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 12px; position: relative; }
+.astep .n { font-size: 11px; color: var(--text-secondary); } .astep b { display: block; margin: 2px 0 4px; }
+.astep .who { font-size: 12px; } .astep .why { font-size: 12px; color: var(--text-secondary); margin-top: 6px; }
+.astep.cash { border-color: var(--critical); }
+.arch { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 14px; align-items: stretch; margin-top: 14px; }
+@media (max-width: 900px) { .arch { grid-template-columns: 1fr; } }
+.arch .col { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+.arch .col h4 { margin: 0 0 10px; font-size: 13px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: .5px; }
+.arch .box { background: var(--surface-2); border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; font-size: 13px; }
+.arch .box small { display: block; color: var(--text-secondary); font-size: 12px; }
+.arch .meko { border: 1px solid var(--series-3); }
+.ladder { display: grid; gap: 8px; }
+.finding { display: grid; grid-template-columns: 220px 1fr; gap: 18px; align-items: center; background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin-top: 12px; }
+@media (max-width: 900px) { .finding { grid-template-columns: 1fr; } }
+.finding .big { font-size: 40px; font-weight: 800; line-height: 1; }
+.finding .vs { font-size: 13px; color: var(--text-secondary); margin-top: 6px; }
+.finding p { margin: 0 0 8px; }
+.cmp { display: grid; grid-template-columns: 170px 1fr 54px; gap: 8px; align-items: center; font-size: 12.5px; margin: 4px 0; }
+.cmp .bar { height: 12px; }
+.nextlinks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px; }
+@media (max-width: 900px) { .nextlinks { grid-template-columns: 1fr 1fr; } }
+.nextlinks button { text-align: left; background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 12px; color: var(--text-primary); font: inherit; cursor: pointer; }
+.nextlinks button:hover { border-color: var(--series-3); }
+.nextlinks button small { display: block; color: var(--text-secondary); font-size: 12px; margin-top: 3px; }
+kbd { background: var(--surface-3); border: 1px solid var(--border); border-radius: 4px; padding: 0 5px; font-size: 11px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="logo">V</div><div><h1>Vigil</h1><small>a fraud team that remembers the attacker · built on Meko</small></div></div>
+  <nav id="nav">
+    <button data-s="overview" class="on">Overview</button>
+    <button data-s="results">Results in detail</button>
+    <button data-s="replay">Attack replay</button>
+    <button data-s="live">Live</button>
+    <button data-s="cases">Cases</button>
+    <button data-s="rings">Rings</button>
+    <button data-s="traces">Traces</button>
+    <button data-s="cloud">Cloud &amp; learning</button>
+    <button data-s="queue">Review queue</button>
+  </nav>
+</header>
+<main>
+<!-- ============================================================ RESULTS -->
+<section id="overview" class="on"><div class="story">
+  <h3 style="color:var(--series-3)">ContextCon · Challenge 03 · Remember the Attacker</h3>
+  <h2 class="big">Fraud agents that share one memory stop account takeovers before the attacker gets in.</h2>
+  <p class="lead">Vigil is a team of four AI detection agents for a bank. Each one watches a different part of the customer's account.
+  They share what they see through <b>Meko</b>, remember every attacker they have caught, and explain every decision they make.</p>
+
+  <div class="chapter"><div class="num">1</div><div><h3>The problem</h3><h2>An account takeover is a sequence, and every step looks innocent</h2>
+    <p>Attackers don't break in at once. They probe, get in, lock the real owner out, test the account, then drain it. Each step
+    reaches a different system, so no single detector sees the pattern.</p></div></div>
+  <div class="attackline">
+    <div class="astep"><div class="n">Step 1 · probe</div><b>Stolen password tried</b><div class="who">seen by <span class="dot ch-login"></span> login agent</div><div class="why">"One failed login. Happens every day."</div></div>
+    <div class="astep"><div class="n">Step 2 · get in</div><b>Login from a new phone</b><div class="who">seen by <span class="dot ch-device"></span> device agent</div><div class="why">"People buy new phones."</div></div>
+    <div class="astep"><div class="n">Step 3 · lock the owner out</div><b>"I lost my SIM, change my number"</b><div class="who">seen by <span class="dot ch-support"></span> support agent</div><div class="why">"Answered the security question."</div></div>
+    <div class="astep"><div class="n">Step 4 · test</div><b>New payee, tiny transfer</b><div class="who">seen by <span class="dot ch-payments"></span> payments agent</div><div class="why">"Just $4. Fine."</div></div>
+    <div class="astep cash"><div class="n" style="color:var(--critical)">Step 5 · cash out</div><b>Large transfer to a mule</b><div class="who">seen by <span class="dot ch-payments"></span> payments agent</div><div class="why">Too late: the money is gone.</div></div>
+  </div>
+
+  <div class="chapter"><div class="num">2</div><div><h3>What we built</h3><h2>Four agents, one shared memory, a graded response</h2>
+    <p>Every agent scores events with its own machine-learning model. Anything suspicious goes into the account's
+    <span class="term" data-tip="One memory thread per customer account in Meko. Every agent writes its warning signs into it and reads everyone else's before deciding.">case file</span> in Meko,
+    and every agent reads that case file before deciding.</p></div></div>
+  <div class="arch">
+    <div class="col"><h4>Detection agents</h4>
+      <div class="box"><span class="dot ch-login"></span> Identity agent<small>logins, password and account changes</small></div>
+      <div class="box"><span class="dot ch-device"></span> Device agent<small>new phones and browsers</small></div>
+      <div class="box"><span class="dot ch-support"></span> Support agent<small>calls and chats, including what the caller said</small></div>
+      <div class="box"><span class="dot ch-payments"></span> Payments agent<small>new payees and transfers</small></div>
+      <div class="box">Analyst agent<small>turns every confirmed fraud into lessons for the team</small></div></div>
+    <div class="col meko"><h4 style="color:var(--series-3)">Meko: the shared memory</h4>
+      <div class="box"><b>Case file per account</b><small>warning signs from every agent, read before each decision</small></div>
+      <div class="box"><b>Collective memory</b><small>devices, mule accounts and scripts from confirmed attacks, approved by a reviewer</small></div>
+      <div class="box"><b>Fraud playbook</b><small>rules R1–R8 in the knowledge base, cited in every decision</small></div>
+      <div class="box"><b>Decision traces</b><small>every decision saved with its reasoning and evidence</small></div>
+      <div class="box"><b>Postgres inside Meko (AMP)</b><small>event log, decisions and the graph of shared devices, payees and IPs</small></div></div>
+    <div class="col"><h4>Response ladder</h4><div class="ladder">
+      <div class="box">✓ <b class="d-allow">Allow</b><small>nothing suspicious</small></div>
+      <div class="box">▲ <b class="d-step_up">Step-up</b><small>ask the customer to confirm in their banking app</small></div>
+      <div class="box">⏸ <b class="d-hold">Hold</b><small>pause the change or payment until strong verification</small></div>
+      <div class="box">⛔ <b class="d-freeze">Freeze</b><small>lock the session and alert an analyst</small></div>
+      <p class="muted small" style="margin:4px 0 0">Graded so the real customer is inconvenienced as little as possible.</p></div></div>
+  </div>
+
+  <div class="chapter"><div class="num">3</div><div><h3>How we tested it</h3><h2>Simulated bank, unseen attacks, a fair comparison</h2>
+    <p id="ovTest">We simulated a bank's month of activity and planted account takeovers in it.</p></div></div>
+  <div class="grid g4" style="margin-top:14px" id="ovSetup"></div>
+
+  <div class="chapter"><div class="num">4</div><div><h3>What we found</h3><h2>Shared memory moves the catch to the attacker's first step</h2>
+    <p>Results on the five hardest worlds, where every attacker uses tactics designed to look normal and the models never saw in training.</p></div></div>
+  <div id="ovFindings"></div>
+
+  <div class="chapter"><div class="num">5</div><div><h3>Honest notes</h3><h2>What it doesn't prove</h2>
+    <p id="ovHonest"></p></div></div>
+
+  <details class="card" style="margin-top:22px"><summary style="cursor:pointer"><b>Glossary</b> <span class="muted small">— terms used across the dashboard</span></summary>
+    <div class="kv" style="margin-top:12px">
+      <div class="k">Account takeover (ATO)</div><div>A criminal gaining control of a real customer's bank account, usually to drain it.</div>
+      <div class="k">Case file</div><div>One memory thread per account in Meko. Every agent files warning signs into it and reads it before deciding.</div>
+      <div class="k">Collective memory</div><div>What the whole team has learned from confirmed attacks (devices, mule accounts, scripts), promoted into Meko after a reviewer approves it.</div>
+      <div class="k">Step-up / hold / freeze</div><div>Increasing responses: confirm in the banking app; pause the change or payment until strong verification; lock the session and alert an analyst.</div>
+      <div class="k">Mixed tactics / adapted rings</div><div>Test worlds where some (mixed) or all (adapted) attackers use tactics built to look like normal customers, which the models never saw in training.</div>
+      <div class="k">Before access / before lockout</div><div>Stopped before the attacker logged in to the account / before they changed the password, phone or email.</div>
+      <div class="k">Playbook (R1–R8)</div><div>The fraud rules in Meko's knowledge base that decisions cite, e.g. R3 weak verification, R7 known attacker, R8 don't trust a compromised code channel.</div>
+      <div class="k">Decision trace</div><div>The saved record of a decision in Meko: what was seen, the evidence, the reasoning and the outcome.</div>
+    </div></details>
+
+  <div class="chapter"><div class="num">→</div><div><h3>Explore</h3><h2>See it for yourself</h2></div></div>
+  <div class="nextlinks">
+    <button onclick="show('replay')"><b>Attack replay</b><small>every attack step by step, and where each setup stopped it</small></button>
+    <button onclick="show('live')"><b>Live</b><small>watch the agents decide in real time</small></button>
+    <button onclick="show('traces')"><b>Traces</b><small>four decisions explained end to end</small></button>
+    <button onclick="show('cloud')"><b>Cloud &amp; learning</b><small>the run on Meko Cloud and how memory improves itself</small></button>
+  </div>
+</div></section>
+
+<section id="results">
+<div class="explain"><div><b class="t">What you're looking at</b>Every number from the evaluation: four setups compared on 10 simulated worlds the models never saw. The setups run the same agents and models; only how much they share differs.</div><div><b class="t">How to read it</b>Each chart has two groups: <b>mixed tactics</b> (some attackers try to look normal) and <b>adapted rings</b> (all of them do). Colours are the four setups. Hover a bar for its value.</div><div><b class="t">Takeaway</b><span class="take" id="takeResults"></span></div></div>
+  <div class="hero">
+    <div>
+      <h2>Four agents, one memory. Attackers stopped before they get in.</h2>
+      <p>Login, device, support and payments agents each see one harmless-looking step. With <b>Meko</b> they share a case file per
+      account, learn confirmed attacker infrastructure and pretexts as <b>collective memory</b>, and leave a <b>decision trace</b>
+      for every call. Models were trained on yesterday's fraud only; the stress worlds use tactics they never saw.</p>
+    </div>
+    <div class="card">
+      <h3>How a decision is made</h3>
+      <div class="flow"><span>event</span><b>→</b><span>channel model</span><b>→</b><span>Meko case file</span><b>→</b><span>collective memory</span><b>→</b><span>fusion + playbook</span><b>→</b><span>allow · step-up · hold · freeze</span><b>→</b><span>trace in Meko</span></div>
+    </div>
+  </div>
+  <div class="grid g4" id="tiles"></div>
+  <h2>Arms compared <span class="muted small">· held-out worlds; every arm runs the same agents and models, only the shared context differs</span></h2>
+  <div class="legend" id="armLegend"></div>
+  <div class="grid g3" id="charts"></div>
+  <h2>Investigator calibration</h2>
+  <div class="grid g2"><div class="card" id="calibCard"></div><div class="card" id="calibText"></div></div>
+  <h2>Every run</h2>
+  <details class="card"><summary class="muted" style="cursor:pointer">Show all runs (table view of the charts)</summary><table id="runsTable" style="margin-top:10px"></table></details>
+  <h2>Models</h2>
+  <div class="grid g2"><div class="card" id="modelCard"></div><div class="card" id="policyCard"></div></div>
+</section>
+
+<!-- ============================================================ ATTACK REPLAY -->
+<section id="replay">
+<div class="explain"><div><b class="t">What you're looking at</b>Every planted takeover in one simulated world. Each row is a setup; each column is a step of the attacker's playbook, ending in the cash-out.</div><div><b class="t">How to read it</b>Striped cells are steps the attacker completed. The outlined cell is where that setup stopped them; cells after it never happened. Fewer striped cells is better.</div><div><b class="t">Takeaway</b><span class="take" id="takeReplay"></span></div></div>
+  <div class="controls"><select id="rpWorld"></select>
+    <span class="muted small">Every planted takeover, step by step. Hatched cells are steps the attacker completed; the outlined cell is where each arm stopped it. A red underline marks the cash-out.</span></div>
+  <div class="legend" id="rpLegend" style="margin-top:12px"></div>
+  <div id="rpSummary" class="grid g4" style="margin:6px 0 14px"></div>
+  <div id="rpList" class="grid g2"></div>
+</section>
+
+<!-- ============================================================ LIVE -->
+<section id="live">
+<div class="explain"><div><b class="t">What you're looking at</b>A replay of one simulated month, event by event, with the agents deciding live and writing to Meko as they go.</div><div><b class="t">How to read it</b>Pick a world and a setup, then Start. Lanes count each agent's interventions; the feed shows every decision worth a look. Click one for the plain-English reason and the Meko memories it used. <span class='truth'>planted</span> tags show the hidden ground truth (for the demo only).</div><div><b class="t">Takeaway</b><span class="take" id="takeLive">Watch how often a decision cites another agent's signal from the shared case file: that's what an isolated agent can't see.</span></div></div>
+  <div class="controls">
+    <select id="lvWorld"></select>
+    <select id="lvArm"><option value="collective">+ Meko collective memory</option><option value="shared">+ Meko case files</option><option value="isolated">Agents alone</option></select>
+    <label class="muted small">pace <input id="lvPace" type="number" step="0.05" min="0" value="0.3" style="width:70px"> s</label>
+    <button class="btn primary" id="lvStart">▶ Start live replay</button>
+    <span id="lvStatus" class="muted small"></span>
+  </div>
+  <div class="progress"><i id="lvProg"></i></div>
+  <h2>Agents</h2>
+  <div class="lanes" id="lanes"></div>
+  <div class="grid g4" style="margin-top:14px" id="lvTiles"></div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>Decisions worth a look <span class="muted" style="text-transform:none">· click for the explanation</span></h3><div class="feed" id="feed"><div class="empty">Start a replay to watch the agents work.</div></div></div>
+    <div class="card"><h3>Confirmed incidents → collective memory</h3><div class="feed" id="incFeed"><div class="empty">Incidents appear here as the fraud team confirms them.</div></div></div>
+  </div>
+</section>
+
+<!-- ============================================================ CASES -->
+<section id="cases">
+<div class="explain"><div><b class="t">What you're looking at</b>One customer account: everything that happened across all channels, the decisions taken, and the other accounts it shares a device, payee or IP range with.</div><div><b class="t">How to read it</b>Pick a run, then click an intervention or type an account. Coloured dots are channels. <b>why?</b> opens the decision's explanation. A red box means a confirmed fraud on this account.</div><div><b class="t">Takeaway</b><span class="take" id="takeCases">Fraud is visible as a sequence across channels, which is exactly what the shared case file gives every agent.</span></div></div>
+  <div class="controls"><select id="csRun"></select><input id="csAcct" placeholder="acct_0042" style="width:130px"><button class="btn primary" id="csGo">Open case</button>
+    <span class="muted small">Channels: <span class="dot ch-login"></span> login <span class="dot ch-device"></span> device <span class="dot ch-account"></span> account <span class="dot ch-support"></span> support <span class="dot ch-payments"></span> payments</span></div>
+  <h2>Interventions in this run</h2>
+  <div class="card"><div class="feed" id="csDecisions" style="max-height:300px"></div></div>
+  <div id="csBody"></div>
+</section>
+
+<!-- ============================================================ RINGS -->
+<section id="rings">
+<div class="explain"><div><b class="t">What you're looking at</b>The attacker infrastructure Vigil learned from confirmed incidents: which devices, mule accounts and IP ranges each attack used.</div><div><b class="t">How to read it</b>Boxes are confirmed incidents; dots are the devices, payees and IP ranges they used. Incidents joined through a shared dot are the same ring. Vigil finds these links without being told.</div><div><b class="t">Takeaway</b><span class="take" id="takeRings">When attackers are stopped at their first step, they reveal little, so many incidents stay unlinked. That's a good problem to have.</span></div></div>
+  <div class="controls"><select id="rgRun"></select><button class="btn primary" id="rgGo">Draw graph</button>
+    <span class="muted small">Confirmed incidents (boxes) linked by attacker infrastructure: <span style="color:#338ced">●</span> devices <span style="color:#e76624">●</span> mule payees <span style="color:#9c9c9c">●</span> IP ranges. Connected incidents are rings Vigil discovered without labels.</span></div>
+  <div id="ringnet" style="margin-top:12px"><div class="empty">Pick a collective-memory run and draw the graph.</div></div>
+  <div class="card" style="margin-top:12px"><table id="rgTable"></table></div>
+</section>
+
+<!-- ============================================================ TRACES -->
+<section id="traces">
+<div class="explain"><div><b class="t">What you're looking at</b>Four real decisions from the run on Meko Cloud, written up so a non-engineer can follow each one in two minutes, including one where Vigil was wrong.</div><div><b class="t">How to read it</b>Each walkthrough shows the event, what had already happened on the account, the evidence behind the decision with its Meko memory ids, and the hidden ground truth at the end.</div><div><b class="t">Takeaway</b><span class="take" id="takeTraces">Every decision is auditable: the same record is stored in Meko and can be opened in the Meko portal.</span></div></div>
+<div class="card md" id="traceDoc"><div class="empty">Loading…</div></div></section>
+
+<!-- ============================================================ CLOUD -->
+<section id="cloud">
+<div class="explain"><div><b class="t">What you're looking at</b>The same system running on Meko Cloud, with its database (AMP Postgres) inside Meko, and Meko's self-learning used to improve the memory.</div><div><b class="t">How to read it</b>Top: results of the cloud run. Left: how many Meko calls it made. Right: searches Meko flagged as weak, what the analyst added, and Meko's own before/after verification.</div><div><b class="t">Takeaway</b><span class="take" id="takeCloud"></span></div></div>
+  <div class="grid g4" id="clTiles"></div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>Meko calls in the cloud run</h3><div id="clCalls"></div><p class="muted small" id="clQuota"></p></div>
+    <div class="card"><h3>Self-learning: weak searches fixed and verified by Meko</h3><div id="clSelf"></div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h3>What lives where</h3><div class="kv" id="clWhere"></div></div>
+</section>
+
+<!-- ============================================================ QUEUE -->
+<section id="queue">
+<div class="explain"><div><b class="t">What you're looking at</b>The human-in-the-loop step. After each confirmed fraud, the analyst agent proposes what the team should remember.</div><div><b class="t">How to read it</b>Approve to promote a pattern into Meko collective memory, where every agent will use it. Reject to delete it. Runs from the Live tab leave proposals pending here.</div><div><b class="t">Takeaway</b><span class="take" id="takeQueue">Nothing becomes team knowledge without a reviewer's approval, and each decision is recorded in Meko.</span></div></div>
+  <div class="controls"><select id="qRun"></select><button class="btn primary" id="qGo">Load</button>
+    <span class="muted small">The analyst agent proposes a pattern from each confirmed incident. Approve to promote it to Meko collective memory; reject to delete it. Live runs leave proposals pending.</span></div>
+  <div class="feed" id="qList" style="margin-top:12px;max-height:none"></div>
+</section>
+</main>
+
+<aside class="drawer" id="drawer" aria-label="Decision explanation"><button class="close" onclick="drawer(false)" title="Close (Esc)">×</button><div id="drawerBody"></div></aside>
+<div class="tip" id="tip"></div>
+
+<script>
+const ARMS = ["isolated", "shared", "collective", "full"];
+const ARM_LABEL = {isolated: "Agents alone", shared: "+ Meko case files", collective: "+ Meko collective memory", full: "+ Claude investigator"};
+const ARM_COLOR = {isolated: "var(--series-1)", shared: "var(--series-2)", collective: "var(--series-3)", full: "var(--series-4)"};
+const ICON = {allow: "✓", step_up: "▲", hold: "⏸", freeze: "⛔"};
+const AGENTS = ["identity-agent", "device-agent", "support-agent", "payments-agent"];
+const CH = {"identity-agent": "login / account", "device-agent": "device", "support-agent": "support", "payments-agent": "payments"};
+const $ = s => document.querySelector(s);
+const fmt = (n, d = 0) => n == null || isNaN(n) ? "—" : Number(n).toLocaleString(undefined, {maximumFractionDigits: d, minimumFractionDigits: d});
+const money = n => n == null ? "—" : "$" + fmt(n);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const badge = d => `<span class="badge d-${d}">${ICON[d] || ""} ${String(d).replace("_", "-")}</span>`;
+const get = u => fetch(u).then(r => r.ok ? r.json() : Promise.reject(r.statusText));
+const loaded = {};
+
+function show(id) {
+  document.querySelectorAll("#nav button").forEach(x => x.classList.toggle("on", x.dataset.s === id));
+  document.querySelectorAll("main > section").forEach(s => s.classList.toggle("on", s.id === id));
+  history.replaceState(null, "", "#" + id);
+  window.scrollTo({top: 0});
+  if (!loaded[id]) { loaded[id] = true; ({replay: loadReplay, traces: loadTraces, cloud: loadCloud})[id]?.(); }
+}
+document.querySelectorAll("#nav button").forEach(b => b.onclick = () => show(b.dataset.s));
+document.addEventListener("keydown", e => { if (e.key === "Escape") drawer(false); });
+addEventListener("hashchange", () => { const id = location.hash.slice(1); if (document.getElementById(id)?.tagName === "SECTION") show(id); });
+
+// ------------------------------------------------------------ tooltip
+const tip = $("#tip");
+document.addEventListener("mousemove", e => {
+  const t = e.target.closest?.("[data-tip]");
+  if (!t) { tip.style.display = "none"; return; }
+  tip.innerHTML = t.dataset.tip; tip.style.display = "block";
+  tip.style.left = Math.min(e.clientX + 14, innerWidth - 330) + "px"; tip.style.top = (e.clientY + 12) + "px";
+});
+
+// ------------------------------------------------------------ grouped bar chart (one measure per chart, one axis)
+function barChart(title, unit, groups, arms, value, better, digits = 1) {
+  const W = 460, H = 220, L = 40, B = 28, T = 16, R = 6;
+  const vals = groups.flatMap(g => arms.map(a => value(g, a) ?? 0));
+  const max = Math.max(1e-9, ...vals) * 1.15;
+  const gw = (W - L - R) / groups.length, bw = Math.min(30, (gw - 20) / arms.length);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(title)}">`;
+  for (let i = 0; i <= 4; i++) {
+    const y = T + (H - T - B) * (1 - i / 4), v = max * i / 4;
+    s += `<line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" stroke="var(--grid)"/><text x="${L - 6}" y="${y + 4}" fill="var(--text-secondary)" font-size="10" text-anchor="end">${fmt(v, v < 10 ? 1 : 0)}</text>`;
+  }
+  groups.forEach((g, gi) => {
+    const x0 = L + gi * gw + (gw - bw * arms.length - 2 * (arms.length - 1)) / 2;
+    arms.forEach((a, ai) => {
+      const v = value(g, a); if (v == null) return;
+      const h = Math.max(1, (H - T - B) * v / max), x = x0 + ai * (bw + 2), y = H - B - h, r = Math.min(4, h / 2);
+      s += `<path d="M${x},${H - B} V${y + r} q0,-${r} ${r},-${r} H${x + bw - r} q${r},0 ${r},${r} V${H - B} Z" fill="${ARM_COLOR[a]}"
+            data-tip="${esc(`<b>${ARM_LABEL[a]}</b><br>${g}: ${fmt(v, 2)} ${unit}`)}"/>`;
+      if (a === "isolated" || a === arms.at(-1)) s += `<text x="${x + bw / 2}" y="${y - 4}" fill="var(--text-secondary)" font-size="9.5" text-anchor="middle">${fmt(v, digits)}</text>`;
+    });
+    s += `<text x="${L + gi * gw + gw / 2}" y="${H - 9}" fill="var(--text-secondary)" font-size="11" text-anchor="middle">${g}</text>`;
+  });
+  return `<div class="card chart"><h3>${title}</h3><div class="muted" style="font-size:12px;margin:-4px 0 6px">${better}</div>${s}</svg></div>`;
+}
+
+// ------------------------------------------------------------ results
+async function loadResults() {
+  let data;
+  try { data = await get("/api/evaluation"); } catch { $("#tiles").innerHTML = `<div class="card">Run <code>python -m vigil.evaluate</code> first.</div>`; return; }
+  const S = data.summary, arms = ARMS.filter(a => S[`test/${a}`] || S[`stress/${a}`]);
+  const pick = (g, a, k) => S[`${g}/${a}`]?.[k];
+  const best = "collective";
+  $("#tiles").innerHTML = [
+    ["Stopped before the attacker got in", `${fmt(pick("stress", best, "stopped_before_access_pct"))}%`, `adapted-ring worlds`, `agents alone: ${fmt(pick("stress", "isolated", "stopped_before_access_pct"))}%`],
+    ["Stopped before the customer was locked out", `${fmt(pick("stress", best, "stopped_before_lockout_pct"))}%`, `password, phone and email never changed`, `agents alone: ${fmt(pick("stress", "isolated", "stopped_before_lockout_pct"))}%`],
+    ["Later attacks by a known ring got", `${fmt(100 * pick("stress", best, "ring_later_attack_progress"))}%`, `of the way through their playbook`, `agents alone: ${fmt(100 * pick("stress", "isolated", "ring_later_attack_progress"))}%`],
+    ["Genuine customers held or frozen", fmt(pick("stress", best, "customers_disrupted")), `across ${pick("stress", best, "worlds")} worlds, ${fmt(pick("stress", best, "attacks"))} attacks, 0 takeovers`, `agents alone: ${fmt(pick("stress", "isolated", "customers_disrupted"))}`],
+  ].map(([h, b, s, d]) => `<div class="card tile"><h3>${h}</h3><div class="big">${b}</div><div class="sub">${s}</div><div class="sub" style="margin-top:4px">${d}</div></div>`).join("");
+  $("#armLegend").innerHTML = arms.map(a => `<span><i style="background:${ARM_COLOR[a]}"></i>${ARM_LABEL[a]}</span>`).join("");
+  const groups = ["test", "stress"], G = ["mixed tactics", "adapted rings"];
+  const V = k => (gl, a) => pick(groups[G.indexOf(gl)], a, k);
+  $("#charts").innerHTML = [
+    barChart("Stopped before the attacker got in", "%", G, arms, V("stopped_before_access_pct"), "higher is better", 0),
+    barChart("Stopped before the customer was locked out", "%", G, arms, V("stopped_before_lockout_pct"), "higher is better", 0),
+    barChart("Steps before cash-out when caught", "steps", G, arms, V("avg_stages_before_cashout"), "higher is better — earlier is cheaper"),
+    barChart("How far later attacks by a known ring got", "% of playbook", G, arms, (gl, a) => 100 * (V("ring_later_attack_progress")(gl, a) ?? 0), "lower is better — the team remembers the ring", 0),
+    barChart("Genuine customers held or frozen", "customers", G, arms, V("customers_disrupted"), "lower is better — 5 worlds each", 0),
+    barChart("Step-ups per 1,000 genuine events", "per 1k", G, arms, V("step_ups_per_1k"), "lower is better — light friction"),
+  ].join("");
+  $("#runsTable").innerHTML = `<tr><th>world</th><th>arm</th><th>stopped</th><th>takeovers</th><th>before access</th><th>before lockout</th><th>steps early</th><th>protected</th><th>step-ups/1k</th><th>holds/1k</th><th>freezes/1k</th><th>disrupted</th><th>Meko calls</th><th>p95 ms</th></tr>` +
+    data.runs.slice().sort((a, b) => a.world.localeCompare(b.world) || ARMS.indexOf(a.arm) - ARMS.indexOf(b.arm)).map(r => `<tr><td>${r.world}</td><td><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${ARM_COLOR[r.arm]};margin-right:6px"></i>${r.arm}</td><td>${r.prevented + r.held_at_cashout}/${r.attacks}</td><td>${r.takeovers}</td><td>${fmt(r.stopped_before_access_pct)}%</td><td>${fmt(r.stopped_before_lockout_pct)}%</td><td>${fmt(r.avg_stages_before_cashout, 2)}</td><td>${money(r.money_protected)}</td><td>${fmt(r.step_ups_per_1k, 1)}</td><td>${fmt(r.holds_per_1k, 1)}</td><td>${fmt(r.freezes_per_1k, 1)}</td><td>${r.customers_disrupted}</td><td>${fmt(r.meko_calls_total)}</td><td>${fmt(r.latency_ms_p95, 1)}</td></tr>`).join("");
+  const mc = data.model_card;
+  $("#modelCard").innerHTML = `<h3>Channel models (LightGBM, grouped CV by world)</h3><table><tr><th>agent</th><th>rows</th><th>attack events</th><th>ROC-AUC</th><th>PR-AUC</th></tr>` +
+    Object.entries(mc.stage1_channel_models).map(([a, r]) => `<tr><td>${a}</td><td>${fmt(r.rows)}</td><td>${r.positives}</td><td>${r.cv_roc_auc}</td><td>${r.cv_pr_auc}</td></tr>`).join("") +
+    `</table><p class="muted small">Case fusion model over the shared case file and ring graph: PR-AUC ${mc.stage2_fusion.fusion_pr_auc} vs ${mc.stage2_fusion.isolated_pr_auc} channel-only, out-of-fold. Trained only on classic tactics; evaluation worlds never seen in training. Single-event scores are high because bursts and cash-outs are easy; the hard part is stopping evasive attacks early.</p>`;
+  $("#policyCard").innerHTML = `<h3>Response policy (same friction budget for every arm)</h3><table><tr><th>policy</th><th>step-up at</th><th>freeze at</th></tr>` +
+    Object.entries(mc.policy).map(([k, v]) => `<tr><td>${k}</td><td>${fmt(v.step_up, 3)}</td><td>${fmt(v.freeze, 3)}</td></tr>`).join("") +
+    `</table><p class="muted small">Thresholds allow step-ups on at most 0.5% and freezes on at most 0.05% of genuine events. Playbook floors on top: R7 (known attacker infrastructure) and R8 (don't trust a code channel that may be compromised).</p>`;
+  loadCalibration();
+  loadOverview(S, data);
+  const iso = pick("stress", "isolated", "stopped_before_access_pct"), col = pick("stress", "collective", "stopped_before_access_pct");
+  $("#takeResults").innerHTML = `On the hardest worlds, agents alone stop the attacker before they get in ${fmt(iso)}% of the time; with Meko, ${fmt(col)}%. ` +
+    `Genuine customers held or frozen: ${fmt(pick("stress", "isolated", "customers_disrupted"))} alone vs ${fmt(pick("stress", "collective", "customers_disrupted"))} with Meko.`;
+}
+
+function loadOverview(S, data) {
+  const p = (g, a, k) => S[`${g}/${a}`]?.[k];
+  const worlds = new Set(data.runs.map(r => r.world)).size, attacks = (p("test", "isolated", "attacks") || 0) + (p("stress", "isolated", "attacks") || 0);
+  $("#ovTest").innerHTML = `Each simulated world is a month at a bank with about 90 customers and 2,300 events, 19 planted account takeovers from four fraud rings and lone attackers, and dozens of genuine customers who look suspicious (travellers, new phones, forgotten passwords). The models were trained on <b>yesterday's fraud</b>; we test on ${worlds} new worlds (${attacks} attacks): half with mixed tactics, half where every ring has adapted to look like normal customers.`;
+  $("#ovSetup").innerHTML = [
+    ["Agents alone", "isolated", "Each agent decides with only its own channel's history. The baseline: how most fraud systems work today."],
+    ["+ Meko case files", "shared", "Agents share warning signs in one Meko case file per account and read it before deciding."],
+    ["+ Meko collective memory", "collective", "Plus everything learned from confirmed attacks: devices, mule accounts, scripts, approved by a reviewer."],
+    ["+ Claude investigator", "full", "Plus a Claude second opinion on borderline, high-stakes calls (calibrated on separate worlds)."],
+  ].map(([t, a, d]) => `<div class="card"><h3 style="color:${ARM_COLOR[a]}">${t}</h3><p class="small" style="margin:0">${d}</p></div>`).join("");
+  const row = (label, a, v, max, unit = "%") => `<div class="cmp"><span>${label}</span><div class="bar"><i style="width:${100 * (v || 0) / max}%;background:${ARM_COLOR[a]}"></i></div><b>${fmt(v)}${unit}</b></div>`;
+  const F = (big, color, headline, text, k, max, unit, invert) => `<div class="finding"><div><div class="big" style="color:${color}">${big}</div><div class="vs">${headline}</div></div><div><p>${text}</p>${["isolated", "shared", "collective"].map(a => row(ARM_LABEL[a], a, k(a), max, unit)).join("")}</div></div>`;
+  $("#ovFindings").innerHTML =
+    F(`${fmt(p("stress", "collective", "stopped_before_access_pct"))}%`, "var(--series-3)", "of attackers stopped before they got into the account",
+      `Agents alone catch only ${fmt(p("stress", "isolated", "stopped_before_access_pct"))}% this early: each sees one harmless step. With the shared case file, the second agent to see the attacker already knows what the first one saw.`,
+      a => p("stress", a, "stopped_before_access_pct"), 100) +
+    F(`${fmt(p("stress", "collective", "stopped_before_lockout_pct"))}%`, "var(--series-3)", "stopped before the real customer was locked out",
+      `The password, phone number and email never changed, so the customer keeps using their account. Agents alone manage ${fmt(p("stress", "isolated", "stopped_before_lockout_pct"))}%.`,
+      a => p("stress", a, "stopped_before_lockout_pct"), 100) +
+    F(`${fmt(100 * p("stress", "collective", "ring_later_attack_progress"))}%`, "var(--series-3)", "of the way through their playbook: how far repeat attacks by a known ring got",
+      `The team remembers the attacker. Once a ring is confirmed, its next attacks are recognised by the devices, mule accounts and scripts it reuses.`,
+      a => 100 * p("stress", a, "ring_later_attack_progress"), 50) +
+    F(`${fmt(p("stress", "collective", "customers_disrupted"))}`, "var(--good)", `genuine customers held or frozen, out of ~450 across 5 worlds`,
+      `Catching attacks earlier did not mean bothering more real customers: agents alone held or froze ${fmt(p("stress", "isolated", "customers_disrupted"))}. Every setup prevented every cash-out here; Meko changes <i>when</i> the attacker is stopped.`,
+      a => p("stress", a, "customers_disrupted"), 8, "");
+  $("#ovHonest").innerHTML = `The worlds are simulated, so the numbers show how the mechanism behaves, not production fraud rates. All four setups stop every cash-out in the adapted-ring worlds; the difference is how early, and how much the real customer suffers first. The Claude investigator, even after calibration, adds no detection over Meko collective memory in this simulation and holds slightly more genuine customers (${fmt(p("stress", "full", "customers_disrupted"))} vs ${fmt(p("stress", "collective", "customers_disrupted"))}), so we report it as a second opinion, not the headline.`;
+}
+
+async function loadCalibration() {
+  const c = await get("/api/calibration").catch(() => null);
+  if (!c?.v1) { $("#calibCard").innerHTML = `<div class="empty">No investigator verdicts yet.</div>`; return; }
+  const row = (k, lab) => {
+    const a = c[k], att = (a.attack_held || 0) + (a.attack_stepped || 0), gen = (a.genuine_held || 0) + (a.genuine_stepped || 0);
+    const prec = (a.attack_held || 0) / Math.max(1, (a.attack_held || 0) + (a.genuine_held || 0));
+    return `<tr><td>${lab}</td><td>${a.attack_held || 0} / ${att}</td><td>${a.genuine_held || 0} / ${gen}</td><td><div class="bar" style="width:120px"><i style="width:${100 * prec}%;background:var(--series-4)"></i></div><span class="small muted">${fmt(100 * prec)}%</span></td></tr>`;
+  };
+  $("#calibCard").innerHTML = `<h3>Claude investigator verdicts, scored afterwards</h3><table><tr><th>round</th><th>attacks held</th><th>genuine held</th><th>hold precision</th></tr>${row("v1", "v1 · uncalibrated")}${row("v2", "v2 · calibrated")}</table>`;
+  $("#calibText").innerHTML = `<h3>What calibration taught</h3><p class="small" style="margin:0">On held-out calibration worlds, a step-up pushed to the customer's known app already stopped the attacker at the contact change, and pretext similarity alone was weak evidence (1 in 9). Calibrated guidance holds only when the step-up channel itself is suspect. Genuine customers held dropped from 16 to 3 with no takeovers. In this simulation the investigator still adds no detection over collective memory, so it is reported as a second opinion, not the headline.</p>`;
+}
+
+// ------------------------------------------------------------ attack replay
+async function loadReplay() {
+  const worlds = await get("/api/worlds");
+  $("#rpWorld").innerHTML = worlds.map(w => `<option>${w}</option>`).join("");
+  $("#rpWorld").value = worlds.find(w => w.startsWith("stress")) || worlds[0];
+  $("#rpWorld").onchange = drawReplay; drawReplay();
+}
+async function drawReplay() {
+  const list = await get(`/api/attacks?world=${$("#rpWorld").value}`);
+  const arms = ARMS.filter(a => list.some(x => x.arms[a]));
+  $("#rpLegend").innerHTML = arms.map(a => `<span><i style="background:${ARM_COLOR[a]}"></i>${ARM_LABEL[a]}</span>`).join("") + `<span><i style="background:repeating-linear-gradient(135deg,#5a2b2b,#5a2b2b 3px,#4a2424 3px,#4a2424 6px)"></i>attacker completed the step</span>`;
+  $("#rpSummary").innerHTML = arms.map(a => {
+    const xs = list.map(x => x.arms[a]).filter(Boolean);
+    const progress = list.reduce((s, x) => s + ((x.arms[a]?.stopped_at ?? x.steps.length) / x.steps.length), 0) / list.length;
+    return `<div class="card tile"><h3 style="color:${ARM_COLOR[a]}">${ARM_LABEL[a]}</h3><div class="big">${fmt(100 * progress)}%</div><div class="sub">average share of the playbook the attacker completed · ${xs.filter(y => y.outcome === "takeover").length} takeovers</div></div>`;
+  }).join("");
+  const avg = a => 100 * list.reduce((s, x) => s + ((x.arms[a]?.stopped_at ?? x.steps.length) / x.steps.length), 0) / list.length;
+  $("#takeReplay").innerHTML = `In this world, attackers completed ${fmt(avg("isolated"))}% of their playbook on average against agents alone, and ${fmt(avg("collective"))}% against agents with Meko collective memory.`;
+  $("#rpList").innerHTML = list.map(x => {
+    const n = x.steps.length, cash = x.steps.indexOf("cashout");
+    let g = `<div class="steps" style="--n:${n}"><div class="r"><div></div>${x.steps.map(s => `<div class="h" title="${s}">${s.replaceAll("_", " ")}</div>`).join("")}</div>`;
+    for (const a of arms) {
+      const r = x.arms[a]; if (!r) continue;
+      const stop = r.stopped_at ?? n;
+      g += `<div class="r"><div class="lbl" style="color:${ARM_COLOR[a]}">${ARM_LABEL[a]}</div>` + x.steps.map((s, i) => {
+        const cls = i < stop ? "done" : i === stop ? "stop" : "";
+        const t = i === stop ? `${ARM_LABEL[a]}: stopped at ${s} by ${r.by} (${r.decision})` : i < stop ? `attacker completed ${s}` : "never happened";
+        return `<div class="cell ${cls} ${i === cash ? "cash" : ""}" style="${i === stop ? `color:${ARM_COLOR[a]}` : ""}" data-tip="${esc(t)}">${i === stop ? ICON[r.decision] || "" : ""}</div>`;
+      }).join("") + `</div>`;
+    }
+    g += `</div>`;
+    return `<div class="atk"><div class="head"><b>${x.attack_id}</b><span class="chip">${x.ring}</span><span class="chip">${x.playbook.replaceAll("_", " ")}</span>${x.evasive ? `<span class="chip" style="color:var(--series-4)">evasive</span>` : ""}<span class="muted small">${x.account} · ${x.start.slice(5, 16)}</span></div>${g}</div>`;
+  }).join("") || `<div class="empty">No attacks in this world.</div>`;
+}
+
+// ------------------------------------------------------------ explain drawer
+function drawer(on, html) { $("#drawer").classList.toggle("on", on); if (html) $("#drawerBody").innerHTML = html; }
+function explainHTML(d) {
+  const ev = (typeof d.evidence === "string" ? JSON.parse(d.evidence) : d.evidence) || [];
+  const t = (typeof d.truth === "string" ? JSON.parse(d.truth) : d.truth) || {};
+  const p = typeof d.payload === "string" ? JSON.parse(d.payload) : d.payload;
+  const facts = p ? ["ip", "asn_type", "country", "device_id", "method", "intent", "verified_by", "payee", "amount", "transcript"].filter(k => p[k] != null).map(k => `<div class="k">${k}</div><div>${esc(p[k])}</div>`).join("") : "";
+  return `<h2 style="margin-top:0">${esc(String(d.type).replaceAll("_", " "))} on <a href="#" onclick="openCase('${d.run_id || ""}','${d.account}');return false">${d.account}</a></h2>
+    <div class="row">${badge(d.decision)} <span class="muted small">risk ${fmt(100 * d.risk)}% · ${d.agent} · ${esc(String(d.ts).slice(0, 16))}${d.investigated ? " · reviewed by investigator" : ""}</span></div>
+    ${facts ? `<div class="kv" style="margin-top:12px">${facts}</div>` : ""}
+    <div class="reason">${esc(d.reasoning)}</div>
+    <h3>Evidence</h3>
+    ${ev.map(x => `<div style="margin:7px 0"><span class="chip ${x.kind}">${x.kind.replaceAll("_", " ")}</span>${esc(x.detail)}${x.memory_id ? `<div class="muted" style="font-size:11.5px;margin-left:4px">Meko memory <code>${esc(x.memory_id)}</code></div>` : ""}</div>`).join("")}
+    <p class="truth" style="margin-top:16px">ground truth (demo only): ${t.attack_id ? `${t.attack_id} · ${t.ring || "lone attacker"} · step ${t.step}` : t.spray_of ? `credential spray from ${t.spray_of}` : "genuine customer activity"}</p>
+    <p class="muted small">Also stored in Meko as a turn in the ${d.agent} conversation for ${d.account} (datapack Conversations → Decision trace).</p>`;
+}
+
+// ------------------------------------------------------------ live
+let counts = {}, simStart = null;
+function resetLive() {
+  counts = {decisions: 0, stopped: new Set(), incidents: 0, friction: 0};
+  $("#lanes").innerHTML = AGENTS.map(a => `<div class="lane" id="lane-${a}"><b>${a} · ${CH[a]}</b><div class="n">0</div><div class="muted" style="font-size:12px">interventions</div></div>`).join("");
+  $("#lvProg").style.width = "0"; liveTiles();
+}
+function liveTiles() {
+  $("#lvTiles").innerHTML = [["Risky decisions", counts.decisions], ["Attacks stopped", counts.stopped.size], ["Incidents learned", counts.incidents], ["Genuine customers held/frozen", counts.friction]]
+    .map(([h, v]) => `<div class="card tile"><h3>${h}</h3><div class="big">${v}</div></div>`).join("");
+}
+$("#lvStart").onclick = async () => {
+  const body = {world: $("#lvWorld").value, arm: $("#lvArm").value, pace: +$("#lvPace").value};
+  const r = await fetch("/api/live/start", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+  if (!r.ok) { $("#lvStatus").textContent = (await r.json()).detail; return; }
+  $("#lvStart").disabled = true; $("#lvStatus").textContent = "starting…";
+};
+const es = new EventSource("/api/live/stream");
+es.onmessage = m => {
+  const msg = JSON.parse(m.data);
+  if (msg.type === "start") { resetLive(); $("#feed").innerHTML = ""; $("#incFeed").innerHTML = ""; simStart = null; $("#lvStatus").textContent = `running ${msg.world} · ${ARM_LABEL[msg.arm]}`; $("#lvStart").disabled = true; }
+  if (msg.type === "decision") {
+    const d = {...msg.d, run_id: msg.run_id};
+    const t = new Date(d.ts); simStart ??= new Date(t.getFullYear(), t.getMonth(), 1);
+    $("#lvProg").style.width = Math.min(100, 100 * (t - simStart) / (30 * 864e5)) + "%";
+    counts.decisions++;
+    if (d.decision !== "allow" && d.truth.attack_id) counts.stopped.add(d.truth.attack_id);
+    if (["hold", "freeze"].includes(d.decision) && !d.truth.attack_id && !d.truth.spray_of) counts.friction++;
+    if (d.decision !== "allow") {
+      const lane = $(`#lane-${d.agent}`); if (lane) { lane.querySelector(".n").textContent = +lane.querySelector(".n").textContent + 1; lane.classList.add("flash"); setTimeout(() => lane.classList.remove("flash"), 600); }
+    }
+    const el = document.createElement("div"); el.className = "item";
+    el.innerHTML = `<div class="row">${badge(d.decision)}<b>${d.account}</b><span class="muted small">${esc(d.type)} · ${d.agent} · risk ${fmt(100 * d.risk)}% · ${d.ts.slice(5, 16)}</span>${d.truth.attack_id ? `<span class="truth">planted ${d.truth.attack_id} · ${d.truth.step}</span>` : ""}</div>
+      <div class="muted small" style="margin-top:4px">${esc(d.reasoning).slice(0, 230)}${d.reasoning.length > 230 ? "…" : ""}</div>`;
+    el.onclick = () => drawer(true, explainHTML(d));
+    $("#feed").prepend(el); liveTiles();
+  }
+  if (msg.type === "incident") {
+    counts.incidents++; const i = msg.incident;
+    const el = document.createElement("div"); el.className = "item";
+    el.innerHTML = `<div class="row"><b>${i.incident_id}</b><span class="muted small">${i.account} · ${esc(i.ring || "")}</span></div>
+      <div class="muted small" style="margin-top:4px">${(i.entities || []).length} attacker indicators learned${(i.linked_incidents || []).length ? ` · linked to ${i.linked_incidents.join(", ")}` : ""}${i.report_artifact ? " · case report saved as a Meko artifact" : ""}</div>`;
+    $("#incFeed").prepend(el); liveTiles();
+  }
+  if (msg.type === "done") { $("#lvProg").style.width = "100%"; $("#lvStart").disabled = false; $("#lvStatus").textContent = `done · ${msg.metrics.prevented + msg.metrics.held_at_cashout}/${msg.metrics.attacks} stopped · ${fmt(msg.metrics.stopped_before_access_pct)}% before access · ${msg.metrics.customers_disrupted} genuine customers held`; loadRuns(); }
+  if (msg.type === "error") { $("#lvStart").disabled = false; $("#lvStatus").textContent = msg.message; }
+};
+
+// ------------------------------------------------------------ cases
+async function openCase(runId, acct) {
+  show("cases"); drawer(false);
+  if (runId) $("#csRun").value = runId; $("#csAcct").value = acct;
+  const run = $("#csRun").value;
+  const c = await get(`/api/run/${run}/account/${acct}`);
+  $("#csBody").innerHTML = `<h2>${acct}</h2>
+    ${c.incidents.map(i => `<div class="card" style="margin-bottom:10px;border-color:var(--critical)"><b>Confirmed incident ${i.incident_id}</b> <span class="muted small">· ${esc(i.ring_cluster)} · attacker indicators: ${(i.entities || []).map(esc).join(", ") || "none recorded"}</span></div>`).join("")}
+    <div class="grid g2"><div class="card"><h3>Timeline (all channels)</h3><div class="tl">${c.timeline.map(e => `<div class="e"><span class="muted">${String(e.ts).slice(5, 16)}</span><span class="dot ch-${e.channel}"></span><span>${esc(e.type.replaceAll("_", " "))}</span><span class="muted" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(e.payload?.device_id || e.payload?.payee || e.payload?.intent || "")}</span><span>${e.decision ? badge(e.decision) + ` <a href="#" data-ev="${e.event_id}">why?</a>` : ""}</span></div>`).join("")}</div></div>
+    <div class="card"><h3>Linked accounts (Postgres entity graph)</h3><table><tr><th>account</th><th>shared</th><th>confirmed incident</th></tr>${c.links.map(l => `<tr><td><a href="#" onclick="openCase('','${l.account}');return false">${l.account}</a></td><td>${esc(l.entity)}</td><td>${l.confirmed ? "⚠ " + esc(l.ring) : ""}</td></tr>`).join("") || `<tr><td colspan="3" class="muted">No shared devices, payees or IP ranges.</td></tr>`}</table></div></div>`;
+  document.querySelectorAll("#csBody [data-ev]").forEach(a => a.onclick = async ev => { ev.preventDefault(); const d = await get(`/api/run/${run}/decision/${a.dataset.ev}`); drawer(true, explainHTML({...d, run_id: run})); });
+}
+$("#csGo").onclick = () => $("#csAcct").value.trim() && openCase("", $("#csAcct").value.trim());
+$("#csAcct").onkeydown = e => { if (e.key === "Enter") $("#csGo").click(); };
+async function loadDecisions() {
+  const run = $("#csRun").value; if (!run) return;
+  const ds = await get(`/api/run/${run}/decisions?min_risk=0.3`);
+  $("#csDecisions").innerHTML = ds.filter(d => d.decision !== "allow").map(d => `<div class="item" data-ev="${d.event_id}"><div class="row">${badge(d.decision)}<b>${d.account}</b><span class="muted small">${esc(d.type)} · ${d.agent} · risk ${fmt(100 * d.risk)}% · ${String(d.ts).slice(5, 16)}</span></div></div>`).join("") || `<div class="empty">No interventions in this run.</div>`;
+  document.querySelectorAll("#csDecisions .item").forEach(el => el.onclick = async () => { const d = await get(`/api/run/${run}/decision/${el.dataset.ev}`); drawer(true, explainHTML({...d, run_id: run})); });
+}
+$("#csRun").onchange = loadDecisions;
+
+// ------------------------------------------------------------ rings
+$("#rgGo").onclick = async () => {
+  const g = await get(`/api/run/${$("#rgRun").value}/graph`);
+  if (!g.nodes.length) { $("#ringnet").innerHTML = `<div class="empty">This run has no confirmed incidents in collective memory (isolated and shared arms don't record them).</div>`; $("#rgTable").innerHTML = ""; return; }
+  const colors = {device: "#338ced", payee: "#e76624", ip24: "#9c9c9c"};
+  const nodes = g.nodes.map(n => n.kind === "incident"
+    ? {id: n.id, label: n.label, shape: "box", color: {background: "#222", border: "#00a888"}, font: {color: "#efefef", size: 12}}
+    : {id: n.id, label: n.label, shape: "dot", size: 7, color: colors[n.kind] || "#888", font: {color: "#9c9c9c", size: 10}});
+  $("#ringnet").innerHTML = "";
+  new vis.Network($("#ringnet"), {nodes, edges: g.edges.map(e => ({...e, color: "#444"}))}, {physics: {solver: "forceAtlas2Based", stabilization: {iterations: 250}}, interaction: {hover: true}});
+  const clusters = {}; g.incidents.forEach(i => (clusters[i.ring_cluster] ||= []).push(i.incident_id));
+  const multi = Object.entries(clusters).filter(([k, v]) => v.length > 1);
+  if (multi.length) $("#takeRings").innerHTML = `${multi.length} ring(s) discovered: ${multi.map(([k, v]) => v.length + " incidents").join(", ")} linked by shared infrastructure, without any labels.`;
+  $("#rgTable").innerHTML = `<tr><th>discovered cluster</th><th>incidents linked by shared infrastructure</th></tr>` + (multi.length ? multi.sort((a, b) => b[1].length - a[1].length).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${v.join(", ")}</td></tr>`).join("") : `<tr><td colspan="2" class="muted">No multi-incident rings in this run: most attacks were stopped at their first step, before reusing infrastructure.</td></tr>`) +
+    `<tr><td class="muted">single incidents</td><td class="muted">${Object.values(clusters).filter(v => v.length === 1).length}</td></tr>`;
+};
+
+// ------------------------------------------------------------ traces (markdown)
+function md(src) {
+  const inline = s => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/\*([^*]+)\*/g, "<i>$1</i>");
+  const out = []; let list = false, table = [];
+  const flush = () => { if (list) { out.push("</ul>"); list = false; } if (table.length) { out.push(`<table>${table.filter(r => !/^\|[-| ]+\|$/.test(r)).map((r, i) => `<tr>${r.split("|").slice(1, -1).map(c => i ? `<td>${inline(c.trim())}</td>` : `<th>${inline(c.trim())}</th>`).join("")}</tr>`).join("")}</table>`); table = []; } };
+  for (const line of src.split("\n")) {
+    if (/^\s*\|/.test(line)) { table.push(line.trim()); continue; }
+    if (/^#{1,3} /.test(line)) { flush(); const n = line.match(/^#+/)[0].length; out.push(`<h${n}>${inline(line.slice(n + 1))}</h${n}>`); }
+    else if (/^- /.test(line)) { if (!list) { flush(); out.push("<ul>"); list = true; } out.push(`<li>${inline(line.slice(2))}</li>`); }
+    else if (/^> /.test(line)) { flush(); out.push(`<blockquote>${inline(line.slice(2))}</blockquote>`); }
+    else if (line.trim()) { flush(); out.push(`<p>${inline(line)}</p>`); }
+    else flush();
+  }
+  flush(); return out.join("\n");
+}
+async function loadTraces() {
+  const d = await get("/api/doc/traces").catch(() => null);
+  $("#traceDoc").innerHTML = d ? md(d.markdown) : `<div class="empty">Run <code>python -m vigil.traces</code> to generate the walkthroughs.</div>`;
+}
+
+// ------------------------------------------------------------ cloud
+async function loadCloud() {
+  const c = await get("/api/cloud");
+  const m = c.metrics;
+  if (!m) { $("#clTiles").innerHTML = `<div class="card">Run <code>python -m vigil.cloud</code> first.</div>`; return; }
+  $("#clTiles").innerHTML = [
+    ["Takeovers stopped (Meko Cloud)", `${m.prevented + m.held_at_cashout}/${m.attacks}`, `world ${m.world}, adapted rings`],
+    ["Stopped before the attacker got in", `${fmt(m.stopped_before_access_pct)}%`, `${fmt(m.stopped_before_lockout_pct)}% before the customer was locked out`],
+    ["Genuine customers held or frozen", fmt(m.customers_disrupted), `of ~90 customers in the world`],
+    ["Meko calls", fmt(m.meko_calls_total), `context store in AMP Postgres inside the datapack`],
+  ].map(([h, b, s]) => `<div class="card tile"><h3>${h}</h3><div class="big">${b}</div><div class="sub">${s}</div></div>`).join("");
+  $("#takeCloud").innerHTML = `On Meko Cloud: ${m.prevented + m.held_at_cashout}/${m.attacks} takeovers stopped, ${fmt(m.stopped_before_access_pct)}% before the attacker got in, ${m.customers_disrupted} genuine customer held, in ${fmt(m.meko_calls_total)} Meko calls. Self-learning lifted each weak search from low to mid, verified by Meko.`;
+  const calls = Object.entries(m.meko_calls).sort((a, b) => b[1] - a[1]), mx = Math.max(...calls.map(x => x[1]));
+  $("#clCalls").innerHTML = calls.map(([k, v]) => `<div class="row" style="margin:5px 0"><code style="width:220px">${k}</code><div class="bar" style="flex:1"><i style="width:${100 * v / mx}%;background:var(--series-3)"></i></div><span class="small" style="width:40px;text-align:right">${v}</span></div>`).join("");
+  $("#clQuota").textContent = `Free plan allowances are lifetime: about 1,000 memory searches, context searches and conversation turns each. This run used ${m.meko_calls.memory_search || 0} memory searches, ${m.meko_calls.context_search || 0} context searches and ${m.meko_calls.conversation_add_message || 0} decision turns: the case-file cache re-reads an account only after something new is filed.`;
+  const sl = c.selflearning;
+  $("#clSelf").innerHTML = sl?.fixed?.length ? `<table><tr><th>weak search (support wording)</th><th>genuine / attacked</th><th>recorded as</th><th>before → after</th></tr>` + sl.fixed.map(f => `<tr><td class="small">${esc(f.wording.slice(0, 64))}…</td><td>${f.genuine_accounts} / ${f.attacked_accounts}</td><td>${f.classified_as === "known_good" ? "common wording" : "ring TTP"}</td><td><span class="small">${f.before.band} ${f.before.best_score.toFixed(2)}</span> → <b class="small" style="color:var(--good)">${f.after.band} ${f.after.best_score.toFixed(2)}</b></td></tr>`).join("") + `</table><p class="muted small">The analyst checks each wording's base rate in the AMP event log before adding context, so ordinary customer wording is never turned into an attack pattern. Each fix is replayed with <code>selflearning_verify</code>.</p>` : `<div class="empty">No self-learning run yet.</div>`;
+  const dp = m.datapacks || {};
+  $("#clWhere").innerHTML = [
+    ["signals datapack", `<code>${esc(dp.signals || "")}</code> — one case file per account (memories filed by every agent), decision traces as conversation turns`],
+    ["patterns datapack", `<code>${esc(dp.patterns || "")}</code> — ATO playbook (knowledge base), confirmed IOCs promoted to collective memory, pretexts, case reports as artifacts, self-learning`],
+    ["vigil-context-db", "AMP Postgres 18 inside a Meko datapack — event log, decisions, entity graph, incidents, review queue"],
+    ["where to look", "Meko portal → datapack → Conversations (expand Decision trace), Memories, Learnings, Artifacts, Self-learning, Observe"],
+  ].map(([k, v]) => `<div class="k">${k}</div><div>${v}</div>`).join("");
+}
+
+// ------------------------------------------------------------ queue
+$("#qGo").onclick = loadQueue;
+async function loadQueue() {
+  const ps = await get(`/api/run/${$("#qRun").value}/proposals`);
+  $("#qList").innerHTML = ps.map(p => `<div class="card"><div class="row"><span class="chip">${p.kind}</span><b>${p.incident_id}</b><span class="muted small">${p.status}${p.decided_by ? " by " + esc(p.decided_by) : ""}</span>
+      ${p.status === "pending" ? `<span style="margin-left:auto"><button class="btn primary" onclick="review('${p.proposal_id}',true)">Approve → collective memory</button> <button class="btn" onclick="review('${p.proposal_id}',false)">Reject</button></span>` : ""}</div>
+      <p class="small" style="margin:8px 0 0">${esc(p.text)}</p></div>`).join("") || `<div class="empty">No proposals in this run. Live runs leave them pending for review.</div>`;
+}
+async function review(id, approve) {
+  await fetch(`/api/run/${$("#qRun").value}/proposals/${id}`, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({approve})});
+  loadQueue();
+}
+
+// ------------------------------------------------------------ boot
+async function loadRuns() {
+  const runs = await get("/api/runs").catch(() => []);
+  const opts = runs.map(r => `<option value="${r.run_id}">${r.run_id}</option>`).join("");
+  for (const s of ["#csRun", "#rgRun", "#qRun"]) { const v = $(s).value; $(s).innerHTML = opts; if (v) $(s).value = v; }
+  if (!$("#rgRun").value || !$("#rgRun").value.includes("collective")) $("#rgRun").value = runs.find(r => r.run_id.endsWith("collective"))?.run_id || "";
+  if (!$("#qRun").dataset.set) { $("#qRun").value = runs.find(r => r.run_id.startsWith("live"))?.run_id || runs[0]?.run_id || ""; $("#qRun").dataset.set = 1; }
+  if (!$("#csRun").dataset.set) { $("#csRun").value = runs.find(r => r.run_id.startsWith("stress") && r.run_id.endsWith("collective"))?.run_id || runs[0]?.run_id || ""; $("#csRun").dataset.set = 1; }
+  const worlds = [...new Set(runs.map(r => r.world).filter(w => /^(test|stress)/.test(w)))].sort();
+  if (!$("#lvWorld").options.length) $("#lvWorld").innerHTML = (worlds.length ? worlds : ["test_1"]).map(w => `<option>${w}</option>`).join("");
+  loadDecisions();
+}
+resetLive(); loadResults(); loadRuns();
+show(location.hash.slice(1) && document.getElementById(location.hash.slice(1)) ? location.hash.slice(1) : "overview");
+</script>
+</body>
+</html>

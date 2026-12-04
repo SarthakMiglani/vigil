@@ -1,0 +1,252 @@
+{
+ "stage1_channel_models": {
+  "identity-agent": {
+   "rows": 33181,
+   "positives": 409,
+   "cv_roc_auc": 0.9997,
+   "cv_pr_auc": 0.9844,
+   "top_features": [
+    [
+     "rtt_z",
+     965
+    ],
+    [
+     "dev_accounts",
+     460
+    ],
+    [
+     "attempts",
+     390
+    ],
+    [
+     "hour_dev",
+     369
+    ],
+    [
+     "events_24h",
+     345
+    ],
+    [
+     "ip24_accounts",
+     316
+    ],
+    [
+     "new_devices_7d",
+     178
+    ],
+    [
+     "success",
+     170
+    ]
+   ]
+  },
+  "device-agent": {
+   "rows": 579,
+   "positives": 180,
+   "cv_roc_auc": 0.9555,
+   "cv_pr_auc": 0.92,
+   "top_features": [
+    [
+     "hour_dev",
+     1896
+    ],
+    [
+     "country_mismatch",
+     235
+    ],
+    [
+     "asn_vpn",
+     179
+    ],
+    [
+     "asn_mobile",
+     155
+    ],
+    [
+     "asn_residential",
+     132
+    ],
+    [
+     "ip24_accounts",
+     119
+    ],
+    [
+     "night",
+     117
+    ],
+    [
+     "asn_hosting",
+     114
+    ]
+   ]
+  },
+  "support-agent": {
+   "rows": 1676,
+   "positives": 84,
+   "cv_roc_auc": 0.9602,
+   "cv_pr_auc": 0.891,
+   "top_features": [
+    [
+     "hour_dev",
+     1658
+    ],
+    [
+     "verify_strength",
+     743
+    ],
+    [
+     "urgency",
+     560
+    ],
+    [
+     "intent_change",
+     156
+    ],
+    [
+     "night",
+     99
+    ],
+    [
+     "caller_ip_known",
+     83
+    ],
+    [
+     "events_24h",
+     33
+    ],
+    [
+     "identity_claim",
+     27
+    ]
+   ]
+  },
+  "payments-agent": {
+   "rows": 11680,
+   "positives": 433,
+   "cv_roc_auc": 0.9998,
+   "cv_pr_auc": 0.9936,
+   "top_features": [
+    [
+     "hour_dev",
+     675
+    ],
+    [
+     "payee_age_h",
+     376
+    ],
+    [
+     "amount_ratio",
+     237
+    ],
+    [
+     "device_known",
+     234
+    ],
+    [
+     "new_devices_7d",
+     218
+    ],
+    [
+     "events_24h",
+     190
+    ],
+    [
+     "log_amount",
+     157
+    ],
+    [
+     "ip24_known",
+     131
+    ]
+   ]
+  }
+ },
+ "stage2_fusion": {
+  "rows": 46887,
+  "candidates": 6471,
+  "positives": 1110,
+  "isolated_roc_auc": 0.9993,
+  "isolated_pr_auc": 0.9789,
+  "fusion_roc_auc": 0.9974,
+  "fusion_pr_auc": 0.992,
+  "top_features": [
+   [
+    "local_p",
+    1732
+   ],
+   [
+    "hours_since_other",
+    432
+   ],
+   [
+    "agent_id",
+    368
+   ],
+   [
+    "max_other_p",
+    349
+   ],
+   [
+    "span_hours",
+    283
+   ],
+   [
+    "k_count",
+    229
+   ],
+   [
+    "k_risky_network",
+    138
+   ],
+   [
+    "k_new_device",
+    114
+   ],
+   [
+    "k_new_payee",
+    101
+   ],
+   [
+    "n_signals",
+    99
+   ],
+   [
+    "sum_other_p",
+    95
+   ],
+   [
+    "k_password_reset",
+    93
+   ]
+  ]
+ },
+ "policy": {
+  "isolated": {
+   "step_up": 0.45907466913667744,
+   "freeze": 0.9893609959775328
+  },
+  "shared": {
+   "step_up": 0.05,
+   "freeze": 0.6626893268963995
+  }
+ },
+ "train_worlds": {
+  "stage1": [
+   "train_101",
+   "train_102",
+   "train_103",
+   "train_104",
+   "train_105",
+   "train_106"
+  ],
+  "stage2": [
+   "train_107",
+   "train_108",
+   "train_109",
+   "train_110",
+   "train_111",
+   "train_112"
+  ]
+ },
+ "note": "Evaluation worlds test_1..test_5 are never used in training."
+}
