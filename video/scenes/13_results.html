@@ -1,0 +1,28 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="_base.css"><script src="data.js"></script><script src="_engine.js"></script><style>
+.row{position:absolute;left:110px;right:110px;height:150px;display:grid;grid-template-columns:330px 1fr;gap:40px;align-items:center}
+.row .big{font-size:86px;font-weight:800;letter-spacing:-2px;line-height:1}
+.row .lab{font-size:22px;color:var(--muted);margin-top:6px;line-height:1.3}
+.bars{display:grid;gap:10px}
+.b{display:grid;grid-template-columns:300px 1fr 110px;align-items:center;gap:16px;font-size:22px}
+.b .tr{height:24px;background:#1b2029;border-radius:12px;overflow:hidden}.b .tr i{display:block;height:100%;border-radius:12px;width:0}
+.b .v{font-weight:800;text-align:right;font-size:26px}
+</style></head><body><div id="stage">
+<div class="abs" style="left:110px;top:52px" data-in="0.2"><div class="kicker">What we found</div><div class="h2" style="margin-top:8px">5 adapted-ring worlds · 95 attacks · <span class="accent">0 takeovers</span></div></div>
+<div id="rows"></div>
+<div class="cap" data-in="0.8" data-out="6.2"><div class="bar"></div><div class="txt">Stopped <b>before the attacker got in</b>: 55% with agents alone, <b>100%</b> with Meko.</div></div>
+<div class="cap" data-in="6.4" data-out="11.8"><div class="bar"></div><div class="txt">Stopped <b>before the real customer was locked out</b>: 12% alone, <b>52%</b> with collective memory.</div></div>
+<div class="cap" data-in="12.0" data-out="17.4"><div class="bar"></div><div class="txt">Repeat attacks by a <b>known ring</b> got 43% through their playbook alone, only <b>12%</b> with collective memory.</div></div>
+<div class="cap" data-in="17.6" data-out="23.0"><div class="bar"></div><div class="txt">And <b>no extra friction</b>: genuine customers held or frozen went from 4 to 3.</div></div>
+<div class="cap" data-in="23.2"><div class="bar"></div><div class="txt">Every setup stopped every cash-out. Meko changes <b>when</b> the attacker is stopped, and how much the customer suffers first.</div></div>
+</div><script>
+window.DURATION=29;
+const S=DATA.stress, A=[["isolated","Agents alone","var(--blue)"],["shared","+ Meko case files","var(--orange)"],["collective","+ Meko collective memory","var(--aqua)"]];
+const R=[["stopped_before_access_pct",x=>x,"%","stopped before the attacker got into the account",100,0.9,"var(--teal)"],
+ ["stopped_before_lockout_pct",x=>x,"%","stopped before the customer was locked out",100,6.5,"var(--teal)"],
+ ["ring_later_attack_progress",x=>100*x,"%","how far repeat attacks by a known ring got (lower is better)",50,12.1,"var(--teal)"],
+ ["customers_disrupted",x=>x,"","genuine customers held or frozen (lower is better)",6,17.7,"var(--green)"]];
+document.getElementById("rows").innerHTML=R.map(([k,f,u,lab,mx,t,col],i)=>{
+ const top=200+i*170, best=f(S.collective[k]);
+ return '<div class="row" style="top:'+top+'px" data-in="'+t+'"><div><div class="big" style="color:'+col+'" data-in="'+t+'" data-fx="fade" data-count="0,'+best+'" data-cdur="1.3" data-suffix="'+u+'">0</div><div class="lab">'+lab+'</div></div><div class="bars">'+
+ A.map(([a,n,c],j)=>{const v=f(S[a][k]); return '<div class="b"><span style="color:'+c+';font-weight:700">'+n+'</span><div class="tr"><i style="background:'+c+'" data-in="'+(t+0.3+j*0.25)+'" data-fx="fade" data-w="'+(100*v/mx)+'" data-gdur="1.1"></i></div><span class="v" data-in="'+(t+0.3+j*0.25)+'" data-fx="fade" data-count="0,'+v+'" data-cdur="1.1" data-suffix="'+u+'">0</span></div>'}).join("")+'</div></div>';}).join("");
+</script></body></html>

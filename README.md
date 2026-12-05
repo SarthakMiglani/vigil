@@ -2,6 +2,8 @@
 
 **ContextCon · Challenge 03 "Remember the Attacker"** · built on [Meko](https://mekodata.ai) + Postgres
 
+▶ **Demo video (4:13):** https://youtu.be/aY2fnVedJaw
+
 Account takeover is a sequence: probe, get in, lock the owner out, test, cash out. Each step reaches a different
 system and looks harmless on its own. Vigil is a team of detection agents that share one memory through Meko, so the
 login agent knows what support heard an hour ago, and every agent knows the rings the team has already caught.
@@ -30,7 +32,8 @@ login agent knows what support heard an hour ago, and every agent knows the ring
 | [RESULTS.md](RESULTS.md) | Every arm on 10 held-out worlds, the Meko Cloud run, self-learning, investigator calibration (generated) |
 | [TRACES.md](TRACES.md) | Four decisions walked through end to end from the Meko Cloud run, each trace verified in Meko |
 | [DESIGN.md](DESIGN.md) | Research and architecture |
-| [DEMO.md](DEMO.md) | The 4:30 demo-video script |
+| [DEMO.md](DEMO.md) | The demo-video storyboard |
+| [video/](video/) | Source of the demo video: animated scenes (HTML), original synthesized score, voiceover script, render and mix scripts |
 
 ## Headline (adapted-ring worlds, held out, models trained only on yesterday's tactics)
 

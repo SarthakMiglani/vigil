@@ -1,0 +1,49 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="_base.css"><script src="data.js"></script><script src="_engine.js"></script><style>
+.bx{position:absolute;border-radius:16px;background:var(--card);border:1px solid var(--line);border-top-width:4px;padding:16px 18px}
+.bx b{display:block;font-size:24px;margin-bottom:6px}.bx span{font-size:18px;color:var(--muted);line-height:1.35;display:block}
+.chips{position:absolute;inset:0;display:grid;place-items:center;background:rgba(10,12,16,.9)}
+.grid9{display:grid;grid-template-columns:repeat(3,430px);gap:18px}
+.mc{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:14px;padding:16px 20px}
+.mc b{display:block;font-size:24px}.mc span{font-size:19px;color:var(--muted)}
+.lbl{position:absolute;font-size:17px;font-weight:700;color:var(--muted);letter-spacing:1px}
+</style></head><body><div id="stage">
+<div class="abs" style="left:110px;top:60px" data-in="0.2"><div class="kicker">Architecture</div><div class="h2" style="margin-top:8px">How one decision is made</div></div>
+<svg class="abs" style="left:0;top:0" width="1920" height="1080"><defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3a4354"/></marker></defs>
+<line x1="360" y1="300" x2="402" y2="300" stroke="#3a4354" stroke-width="3" marker-end="url(#a)" data-in="1.4" data-draw data-ddur="0.4" data-fx="fade"/>
+<line x1="652" y1="300" x2="694" y2="300" stroke="#3a4354" stroke-width="3" marker-end="url(#a)" data-in="2.7" data-draw data-ddur="0.4" data-fx="fade"/>
+<line x1="944" y1="300" x2="986" y2="300" stroke="#3a4354" stroke-width="3" marker-end="url(#a)" data-in="4.0" data-draw data-ddur="0.4" data-fx="fade"/>
+<line x1="1236" y1="300" x2="1278" y2="300" stroke="#3a4354" stroke-width="3" marker-end="url(#a)" data-in="5.300000000000001" data-draw data-ddur="0.4" data-fx="fade"/>
+<line x1="1528" y1="300" x2="1570" y2="300" stroke="#3a4354" stroke-width="3" marker-end="url(#a)" data-in="6.6" data-draw data-ddur="0.4" data-fx="fade"/>
+<path d="M 1695 380 L 1695 452" stroke="#3a4354" stroke-width="3" marker-end="url(#a)" fill="none" data-in="9.2" data-draw data-ddur="0.4" data-fx="fade"/>
+<path d="M 360 590 L 400 590" stroke="#3a4354" stroke-width="3" marker-end="url(#a)" data-in="12.6" data-draw data-fx="fade"/>
+<path d="M 650 590 L 690 590" stroke="#3a4354" stroke-width="3" marker-end="url(#a)" data-in="13.6" data-draw data-fx="fade"/>
+<path d="M 940 560 C 1010 520, 1030 460, 1060 390" stroke="#00c49a" stroke-width="3.5" stroke-dasharray="1" marker-end="url(#a)" fill="none" data-in="14.6" data-draw data-ddur="0.8" data-fx="fade"/>
+</svg>
+<div class="bx" style="left:110px;top:230px;width:250px;height:150px;border-color:var(--blue)" data-in="1.0" data-fx="up"><b style="color:var(--blue)">① Event</b><span>login · device · support call · payment</span></div>
+<div class="bx" style="left:402px;top:230px;width:250px;height:150px;border-color:var(--violet)" data-in="2.3" data-fx="up"><b style="color:var(--violet)">② Channel model</b><span>each agent's own LightGBM model</span></div>
+<div class="bx" style="left:694px;top:230px;width:250px;height:150px;border-color:var(--teal)" data-in="3.6" data-fx="up"><b style="color:var(--teal)">③ Meko case file</b><span>memory_add / memory_search, one per account</span></div>
+<div class="bx" style="left:986px;top:230px;width:250px;height:150px;border-color:var(--teal)" data-in="4.9" data-fx="up"><b style="color:var(--teal)">④ Collective memory</b><span>context_search: known devices, mules, pretexts</span></div>
+<div class="bx" style="left:1278px;top:230px;width:250px;height:150px;border-color:var(--yellow)" data-in="6.2" data-fx="up"><b style="color:var(--yellow)">⑤ Fusion + playbook</b><span>case-level model + rules R1–R8 (knowledge base)</span></div>
+<div class="bx" style="left:1570px;top:230px;width:250px;height:150px;border-color:var(--orange)" data-in="7.5" data-fx="up"><b style="color:var(--orange)">⑥ Response</b><span>allow · step-up · hold · freeze</span></div>
+<div class="bx" style="left:1570px;top:455px;width:250px;height:150px;border-color:var(--teal)" data-in="9.4" data-fx="up"><b style="color:var(--teal)">Decision trace</b><span>saved in Meko: reasoning, plan, evidence ids</span></div>
+<div class="bx" style="left:110px;top:520px;width:250px;height:140px;border-color:var(--red)" data-in="12.2" data-fx="up"><b style="color:var(--red)">Fraud confirmed</b><span>chargeback, customer report or review</span></div>
+<div class="bx" style="left:400px;top:520px;width:250px;height:140px;border-color:var(--pink)" data-in="13.2" data-fx="up"><b style="color:var(--pink)">Analyst agent</b><span>writes attacker devices, mules, pretext</span></div>
+<div class="bx" style="left:690px;top:520px;width:250px;height:140px;border-color:var(--green)" data-in="14.2" data-fx="up"><b style="color:var(--green)">Human review</b><span>approve → memory_promote, reject → forget</span></div>
+<div class="lbl" style="left:960px;top:470px" data-in="15.2" data-fx="fade">FEEDS EVERY FUTURE DECISION</div>
+<div class="bx" style="left:110px;top:700px;width:830px;height:130px;border-color:var(--blue)" data-in="17.6" data-fx="up"><b style="color:var(--blue)">AMP Postgres inside Meko</b><span>event log · decisions · graph of shared devices, payees and IP ranges · incidents · review queue</span></div>
+<div class="bx" style="left:980px;top:700px;width:840px;height:130px;border-color:var(--violet)" data-in="19.6" data-fx="up"><b style="color:var(--violet)">Meko self-learning</b><span>weak searches → analyst checks base rates → adds context → selflearning_verify proves the fix</span></div>
+<div class="cap" data-in="0.8" data-out="9.0"><div class="bar"></div><div class="txt">Each event is scored by the agent's own model, then checked against the <b>shared case file</b> and the team's <b>collective memory</b>.</div></div>
+<div class="cap" data-in="9.2" data-out="17.2"><div class="bar"></div><div class="txt">Every decision is saved as a <b>decision trace</b>. Confirmed fraud flows back into <b>collective memory</b>, after a human approves it.</div></div>
+<div class="cap" data-in="17.4" data-out="24.6"><div class="bar"></div><div class="txt">The event log and the graph of shared devices live in <b>Postgres inside Meko</b>, and <b>self-learning</b> keeps the memory sharp.</div></div>
+<div class="chips" data-in="24.8" data-fx="fade" data-dur="0.6"><div><div class="kicker" style="text-align:center;margin-bottom:22px">Meko does the real work</div><div class="grid9">
+<div class="mc" data-in="25.1" data-fx="pop"><b>Datapacks</b><span>signals and patterns kept apart</span></div>
+<div class="mc" data-in="25.32" data-fx="pop"><b>Case files</b><span>memory_add + memory_search per account</span></div>
+<div class="mc" data-in="25.540000000000003" data-fx="pop"><b>context_search</b><span>pretexts + playbook in one call</span></div>
+<div class="mc" data-in="25.76" data-fx="pop"><b>Knowledge base</b><span>ATO playbook, cited in every decision</span></div>
+<div class="mc" data-in="25.98" data-fx="pop"><b>memory_promote</b><span>reviewed patterns become team memory</span></div>
+<div class="mc" data-in="26.200000000000003" data-fx="pop"><b>Decision traces</b><span>conversation turns with reasoning</span></div>
+<div class="mc" data-in="26.42" data-fx="pop"><b>Artifacts</b><span>a case report per incident</span></div>
+<div class="mc" data-in="26.64" data-fx="pop"><b>AMP Postgres</b><span>events, decisions, entity graph</span></div>
+<div class="mc" data-in="26.860000000000003" data-fx="pop"><b>Self-learning</b><span>find weak searches, verify fixes</span></div>
+</div></div></div>
+</div><script>window.DURATION=32;</script></body></html>

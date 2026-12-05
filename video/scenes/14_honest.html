@@ -1,0 +1,20 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="_base.css"><script src="data.js"></script><script src="_engine.js"></script><style>
+.li{font-size:30px;line-height:1.4;margin:0 0 22px;padding-left:34px;position:relative;color:#dfe5ee}
+.li:before{content:"";position:absolute;left:0;top:16px;width:14px;height:14px;border-radius:50%;background:var(--teal)}
+.cb{display:grid;grid-template-columns:190px 1fr 60px;gap:16px;align-items:center;font-size:24px;margin:14px 0}
+.cb .tr{height:26px;background:#1b2029;border-radius:13px;overflow:hidden}.cb .tr i{display:block;height:100%;border-radius:13px;width:0}
+</style></head><body><div id="stage">
+<div class="abs" style="left:110px;top:70px" data-in="0.2"><div class="kicker">Honest notes</div><div class="h2" style="margin-top:10px">What it doesn't prove, and what <span class="accent">didn't work</span></div></div>
+<div class="abs" style="left:110px;top:270px;width:860px">
+ <div class="li" data-in="0.9">Simulated worlds: it shows how the mechanism behaves, not production fraud rates.</div>
+ <div class="li" data-in="1.6">Every setup prevented every cash-out; Meko's gain is <b class="accent">how early</b> the attacker is stopped.</div>
+ <div class="li" data-in="2.3">We tested a <b>Claude investigator</b> for borderline calls, and calibrated it on separate worlds.</div>
+</div>
+<div class="card abs" style="left:1060px;top:270px;width:750px" data-in="3.4" data-fx="right">
+ <div class="kicker" style="font-size:18px">Investigator · genuine customers held</div>
+ <div class="cb" style="margin-top:22px"><span>Uncalibrated</span><div class="tr"><i style="background:var(--red)" data-in="4.0" data-fx="fade" data-w="100" data-gdur="1"></i></div><b data-in="4.0" data-fx="fade" data-count="0,16" data-cdur="1">0</b></div>
+ <div class="cb"><span>Calibrated</span><div class="tr"><i style="background:var(--green)" data-in="4.6" data-fx="fade" data-w="18.75" data-gdur="1"></i></div><b data-in="4.6" data-fx="fade" data-count="0,3" data-cdur="1">0</b></div>
+ <div style="font-size:22px;color:var(--muted);margin-top:14px;line-height:1.4">Still no detection gain over Meko collective memory here, so it stays a second opinion, not the headline.</div>
+</div>
+<div class="cap" data-in="0.8"><div class="bar"></div><div class="txt">We report what didn't work too: calibration cut the investigator's false holds <b>from 16 to 3</b>, but shared memory did the heavy lifting.</div></div>
+</div><script>window.DURATION=12;</script></body></html>

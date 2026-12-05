@@ -1,0 +1,23 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="_base.css"><script src="data.js"></script><script src="_engine.js"></script><style>
+.stat{text-align:center}.stat .v{font-size:84px;font-weight:800;letter-spacing:-2px}.stat .l{font-size:22px;color:var(--muted);margin-top:4px}
+.vs{position:absolute;top:470px;width:720px;height:200px;border-radius:20px;padding:28px 32px}
+.vs b{display:block;font-size:36px;margin-bottom:10px}.vs span{font-size:24px;color:#cfd6e2;line-height:1.4}
+.arm{display:inline-flex;align-items:center;gap:12px;font-size:26px;font-weight:700;padding:14px 22px;border-radius:14px;background:var(--card);border:1px solid var(--line);margin:0 8px}
+</style></head><body><div id="stage">
+<div class="abs" style="left:110px;top:70px" data-in="0.2"><div class="kicker">How we tested it</div><div class="h2" style="margin-top:10px">A simulated bank, and attacks the models <span class="accent">never saw</span></div></div>
+<div class="abs" style="left:110px;right:110px;top:250px;display:flex;justify-content:space-between">
+<div class="stat" data-in="0.7"><div class="v accent" data-in="0.7" data-count="0,90" data-cdur="1.4" data-fx="fade">0</div><div class="l">customers per world</div></div>
+<div class="stat" data-in="1.0499999999999998"><div class="v accent" data-in="1.0499999999999998" data-count="0,30" data-cdur="1.4" data-fx="fade">0</div><div class="l">days of activity</div></div>
+<div class="stat" data-in="1.4"><div class="v accent" data-in="1.4" data-count="0,2300" data-cdur="1.4" data-fx="fade">0</div><div class="l">events per world</div></div>
+<div class="stat" data-in="1.7499999999999998"><div class="v accent" data-in="1.7499999999999998" data-count="0,190" data-cdur="1.4" data-fx="fade">0</div><div class="l">planted takeovers</div></div>
+<div class="stat" data-in="2.0999999999999996"><div class="v accent" data-in="2.0999999999999996" data-count="0,4" data-cdur="1.4" data-fx="fade">0</div><div class="l">fraud rings + lone attackers</div></div>
+</div>
+<div class="vs" style="left:150px;background:#121722;border:1px solid var(--line)" data-in="6.0" data-fx="left"><b>Trained on yesterday's fraud</b><span>12 training worlds, classic tactics only:<br>credential bursts, emulators, hosting IPs</span></div>
+<div class="abs h2" style="left:915px;top:530px;color:var(--muted)" data-in="6.6" data-fx="fade">→</div>
+<div class="vs" style="left:1050px;background:linear-gradient(135deg,#1d1416,#121722);border:1px solid var(--red)" data-in="7.0" data-fx="right"><b>Tested on rings that adapted</b><span>10 new worlds: home-ISP proxies, normal phones,<br>calm support calls, normal-sized payments</span></div>
+<div class="abs" style="left:0;right:0;top:745px;text-align:center" data-in="11.8" data-fx="up">
+<span class="arm" style="color:var(--blue)">● Agents alone</span><span class="arm" style="color:var(--orange)">● + Meko case files</span><span class="arm" style="color:var(--aqua)">● + Meko collective memory</span><span class="arm" style="color:var(--yellow)">● + Claude investigator</span></div>
+<div class="cap" data-in="0.8" data-out="5.8"><div class="bar"></div><div class="txt">We simulated a bank's month: logins, new devices, support calls, payments, and <b>planted account takeovers</b>.</div></div>
+<div class="cap" data-in="6.0" data-out="11.4"><div class="bar"></div><div class="txt">Models learned only <b>yesterday's fraud</b>. The test worlds use rings that adapted to look like <b>normal customers</b>.</div></div>
+<div class="cap" data-in="11.6"><div class="bar"></div><div class="txt">Same agents, same models, four setups. <b>Only what they share changes.</b></div></div>
+</div><script>window.DURATION=19;</script></body></html>

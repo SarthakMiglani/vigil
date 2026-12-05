@@ -1,0 +1,32 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="_base.css"><script src="data.js"></script><script src="_engine.js"></script><style>
+.agent{position:absolute;top:250px;width:270px;height:96px;border-radius:14px;background:#151922;border:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:0 18px;font-size:22px;font-weight:700}
+.agent .ok{margin-left:auto;font-size:20px;color:var(--green);font-weight:800}
+.step{position:absolute;top:500px;width:290px;height:250px;border-radius:16px;background:var(--card);border:1px solid var(--line);padding:22px}
+.step .n{font-size:18px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-weight:700}
+.step .t{font-size:30px;font-weight:800;margin:10px 0 12px;line-height:1.15}
+.step .q{font-size:22px;color:var(--muted);font-style:italic}
+.node{position:absolute;top:438px;width:24px;height:24px;border-radius:50%;background:var(--bg);border:4px solid var(--teal)}
+.final{position:absolute;inset:0;display:grid;place-items:center;background:rgba(10,12,16,.92)}
+</style></head><body><div id="stage">
+<div class="abs" style="left:110px;top:70px" data-in="0.2"><div class="kicker">The problem</div><div class="h2" style="margin-top:10px">An account takeover is a <span class="accent">sequence</span>.</div></div>
+<svg class="abs" style="left:0;top:0" width="1920" height="1080"><line x1="200" y1="450" x2="1720" y2="450" stroke="#2f3644" stroke-width="4" data-in="0.8" data-draw data-ddur="1.4" data-fx="fade"/></svg>
+<div class="agent" style="left:175px" data-in="2.5" data-fx="pop"><span class="dot" style="background:var(--blue)"></span>login agent <span class="ok">✓ looks fine</span></div>
+<div class="node" style="left:308px;border-color:var(--blue)" data-in="1.8" data-fx="pop"></div>
+<div class="step" style="left:175px"  data-in="1.8" data-fx="up"><div class="n">Step 1 · probe</div><div class="t">Stolen password tried</div><div class="q">“One failed login. Happens every day.”</div></div>
+<div class="agent" style="left:485px" data-in="4.8" data-fx="pop"><span class="dot" style="background:var(--violet)"></span>device agent <span class="ok">✓ looks fine</span></div>
+<div class="node" style="left:618px;border-color:var(--violet)" data-in="4.1" data-fx="pop"></div>
+<div class="step" style="left:485px"  data-in="4.1" data-fx="up"><div class="n">Step 2 · get in</div><div class="t">Login from a new phone</div><div class="q">“People buy new phones.”</div></div>
+<div class="agent" style="left:795px" data-in="7.1" data-fx="pop"><span class="dot" style="background:var(--pink)"></span>support agent <span class="ok">✓ looks fine</span></div>
+<div class="node" style="left:928px;border-color:var(--pink)" data-in="6.3999999999999995" data-fx="pop"></div>
+<div class="step" style="left:795px"  data-in="6.3999999999999995" data-fx="up"><div class="n">Step 3 · lock the owner out</div><div class="t">“I lost my SIM, change my number”</div><div class="q">“Answered the security question.”</div></div>
+<div class="agent" style="left:1105px" data-in="9.399999999999999" data-fx="pop"><span class="dot" style="background:var(--aqua)"></span>payments agent <span class="ok">✓ looks fine</span></div>
+<div class="node" style="left:1238px;border-color:var(--aqua)" data-in="8.7" data-fx="pop"></div>
+<div class="step" style="left:1105px"  data-in="8.7" data-fx="up"><div class="n">Step 4 · test</div><div class="t">New payee, tiny transfer</div><div class="q">“Just $4. Fine.”</div></div>
+<div class="agent" style="left:1415px" data-in="11.7" data-fx="pop"><span class="dot" style="background:var(--red)"></span>payments agent <span class="ok" style="color:var(--red)">✗ too late</span></div>
+<div class="node" style="left:1548px;border-color:var(--red)" data-in="11.0" data-fx="pop"></div>
+<div class="step" style="left:1415px;border-color:var(--red);box-shadow:0 0 40px rgba(229,72,77,.35)" data-in="11.0" data-fx="up"><div class="n">Step 5 · cash out</div><div class="t">Large transfer to a mule</div><div class="q">“Too late: the money is gone.”</div></div>
+<div class="cap" data-in="1.4" data-out="7.4"><div class="bar"></div><div class="txt">Attackers <b>probe</b>, <b>get in</b>, lock the real owner out, <b>test</b> the account, then <b>cash out</b>.</div></div>
+<div class="cap" data-in="7.6" data-out="13.6"><div class="bar"></div><div class="txt">Each step reaches a <b>different system</b>. On its own, every step <b>looks harmless</b>.</div></div>
+<div class="cap" data-in="13.8" data-out="19.6"><div class="bar"></div><div class="txt">No single detector sees the pattern. By the time anyone connects the dots, <b style="color:var(--red)">the money is gone</b>.</div></div>
+<div class="final" data-in="19.8" data-fx="fade" data-dur="0.8"><div style="text-align:center"><div class="h2" data-in="20.2" data-fx="up">Fraud teams don't lack data.</div><div class="h2 accent" style="margin-top:14px" data-in="21.0" data-fx="up">They lack shared memory.</div></div></div>
+</div><script>window.DURATION=24;</script></body></html>

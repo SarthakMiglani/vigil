@@ -1,0 +1,20 @@
+[
+  {"id": "v01", "scene": "01_intro", "at": 0.8, "text": "Account takeover isn't one event. It's a sequence."},
+  {"id": "v02", "scene": "02_problem", "at": 1.8, "text": "The attacker probes the login, calls support, swaps the SIM, resets the password... and cashes out. Every step hits a different system, and on its own, each one looks fine."},
+  {"id": "v03", "scene": "02_problem", "at": 20.1, "text": "Fraud teams don't lack data. They lack memory."},
+  {"id": "v04", "scene": "03_idea", "at": 5.0, "text": "So Vigil gives four fraud agents one shared memory, built on Meko. A login that looked one percent risky on its own? With the case file, it's a freeze."},
+  {"id": "v05", "scene": "04_architecture", "at": 1.5, "text": "Every event is scored by its own model, then checked against the account's case file and the team's collective memory."},
+  {"id": "v06", "scene": "04_architecture", "at": 13.0, "text": "Every decision is saved as a trace you can audit. Confirmed fraud goes through an analyst before it becomes shared knowledge."},
+  {"id": "v07", "scene": "05_ladder", "at": 1.5, "text": "And the response scales. Allow, step up, hold, or freeze."},
+  {"id": "v08", "scene": "06_testing", "at": 1.5, "text": "We tested it on simulated banks, with fraud rings using tactics our models never saw in training."},
+  {"id": "v09", "scene": "07_overview", "at": 1.5, "text": "This is the dashboard. Everything on it comes from real runs."},
+  {"id": "v10", "scene": "08_replay", "at": 6.0, "text": "Here's a SIM swap. On their own, the agents let the attacker reset the password. With Meko, it's stopped before that ever happens."},
+  {"id": "v11", "scene": "09_live", "at": 1.5, "text": "When fraud is confirmed, the attacker's devices and mule accounts go into collective memory. Now the whole team knows them."},
+  {"id": "v12", "scene": "10_drawer", "at": 1.5, "text": "And every decision explains itself, right down to the memory it used."},
+  {"id": "v13", "scene": "11_meko", "at": 2.5, "text": "Here's the same decision in Meko Cloud. The reasoning, the plan, and the attacks we promoted to collective memory."},
+  {"id": "v14", "scene": "12_selflearn", "at": 1.0, "text": "Meko's self-learning flagged our weak searches. We fixed them, and Meko checked the fix."},
+  {"id": "v15", "scene": "13_results", "at": 0.8, "text": "So, the results. Agents alone stopped fifty-five percent of attackers before they got in. With Meko, a hundred percent."},
+  {"id": "v16", "scene": "13_results", "at": 7.3, "text": "And half of all takeovers were stopped before the customer was even locked out. Without bothering more genuine customers."},
+  {"id": "v17", "scene": "14_honest", "at": 1.0, "text": "It's a simulation, and we say so. But the lesson's clear. Shared memory stops attackers earlier."},
+  {"id": "v18", "scene": "15_close", "at": 1.0, "text": "Vigil. A fraud team that remembers the attacker."}
+]

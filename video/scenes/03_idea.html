@@ -1,0 +1,48 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="_base.css"><script src="data.js"></script><script src="_engine.js"></script><style>
+.ag{position:absolute;width:330px;height:118px;border-radius:18px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;gap:18px;padding:0 24px}
+.ag .ic{width:58px;height:58px;border-radius:14px;display:grid;place-items:center;font-size:30px}
+.ag b{font-size:28px;display:block}.ag span{font-size:20px;color:var(--muted)}
+.hub{position:absolute;left:760px;top:420px;width:400px;height:270px;border-radius:26px;background:linear-gradient(160deg,#0e2a24,#0f1722);border:2px solid var(--teal);box-shadow:0 0 90px rgba(0,196,154,.30);padding:26px 30px}
+.hub .k{font-size:20px;letter-spacing:3px;color:var(--teal);font-weight:800}
+.hub .t{font-size:36px;font-weight:800;margin:6px 0 14px}
+.line{font-size:20px;color:#cfd6e2;background:rgba(255,255,255,.04);border-radius:10px;padding:8px 12px;margin-top:8px}
+.verdict{position:absolute;left:560px;top:735px;width:800px;text-align:center}
+</style></head><body><div id="stage">
+<div class="abs" style="left:110px;top:70px" data-in="0.2"><div class="kicker">The idea</div><div class="h2" style="margin-top:10px">Four agents. <span class="accent">One shared memory.</span></div></div>
+<svg class="abs" style="left:0;top:0" width="1920" height="1080">
+ <defs><filter id="g"><feGaussianBlur stdDeviation="3"/></filter></defs>
+ <path id="p1" d="M 445 330 C 600 330, 650 470, 760 500" stroke="#2c3442" stroke-width="3" fill="none" data-in="0.9" data-draw data-ddur="0.9" data-fx="fade"/>
+ <path id="p2" d="M 1475 330 C 1320 330, 1270 470, 1160 500" stroke="#2c3442" stroke-width="3" fill="none" data-in="1.1" data-draw data-ddur="0.9" data-fx="fade"/>
+ <path id="p3" d="M 445 760 C 600 760, 650 640, 760 610" stroke="#2c3442" stroke-width="3" fill="none" data-in="1.3" data-draw data-ddur="0.9" data-fx="fade"/>
+ <path id="p4" d="M 1475 760 C 1320 760, 1270 640, 1160 610" stroke="#2c3442" stroke-width="3" fill="none" data-in="1.5" data-draw data-ddur="0.9" data-fx="fade"/>
+ <path id="r1" d="M 760 500 C 650 470, 600 330, 445 330" fill="none"/><path id="r2" d="M 1160 500 C 1270 470, 1320 330, 1475 330" fill="none"/>
+ <path id="r3" d="M 760 610 C 650 640, 600 760, 445 760" fill="none"/><path id="r4" d="M 1160 610 C 1270 640, 1320 760, 1475 760" fill="none"/>
+ <circle r="9" fill="var(--blue)" filter="url(#g)" data-follow="#p1" data-in="2.4" data-out="6.6" data-period="1.5" data-offset="0"/><circle r="5" fill="#fff" data-follow="#p1" data-in="2.4" data-out="6.6" data-period="1.5" data-offset="0"/>
+<circle r="9" fill="var(--blue)" filter="url(#g)" data-follow="#p1" data-in="2.4" data-out="6.6" data-period="1.5" data-offset="0.5"/><circle r="5" fill="#fff" data-follow="#p1" data-in="2.4" data-out="6.6" data-period="1.5" data-offset="0.5"/>
+<circle r="9" fill="var(--violet)" filter="url(#g)" data-follow="#p2" data-in="2.4" data-out="6.6" data-period="1.5" data-offset="0"/><circle r="5" fill="#fff" data-follow="#p2" data-in="2.4" data-out="6.6" data-period="1.5" data-offset="0"/>
+<circle r="9" fill="var(--violet)" filter="url(#g)" data-follow="#p2" data-in="2.4" data-out="6.6" data-period="1.5" data-offset="0.5"/><circle r="5" fill="#fff" data-follow="#p2" data-in="2.4" data-out="6.6" data-period="1.5" data-offset="0.5"/>
+<circle r="9" fill="var(--pink)" filter="url(#g)" data-follow="#p3" data-in="2.4" data-out="6.6" data-period="1.5" data-offset="0"/><circle r="5" fill="#fff" data-follow="#p3" data-in="2.4" data-out="6.6" data-period="1.5" data-offset="0"/>
+<circle r="9" fill="var(--pink)" filter="url(#g)" data-follow="#p3" data-in="2.4" data-out="6.6" data-period="1.5" data-offset="0.5"/><circle r="5" fill="#fff" data-follow="#p3" data-in="2.4" data-out="6.6" data-period="1.5" data-offset="0.5"/>
+<circle r="9" fill="var(--aqua)" filter="url(#g)" data-follow="#p4" data-in="2.4" data-out="6.6" data-period="1.5" data-offset="0"/><circle r="5" fill="#fff" data-follow="#p4" data-in="2.4" data-out="6.6" data-period="1.5" data-offset="0"/>
+<circle r="9" fill="var(--aqua)" filter="url(#g)" data-follow="#p4" data-in="2.4" data-out="6.6" data-period="1.5" data-offset="0.5"/><circle r="5" fill="#fff" data-follow="#p4" data-in="2.4" data-out="6.6" data-period="1.5" data-offset="0.5"/>
+ <circle r="9" fill="#00c49a" filter="url(#g)" data-follow="#r1" data-in="6.8" data-out="11.6" data-period="1.5" data-offset="0"/><circle r="5" fill="#eafff9" data-follow="#r1" data-in="6.8" data-out="11.6" data-period="1.5" data-offset="0"/>
+<circle r="9" fill="#00c49a" filter="url(#g)" data-follow="#r1" data-in="6.8" data-out="11.6" data-period="1.5" data-offset="0.5"/><circle r="5" fill="#eafff9" data-follow="#r1" data-in="6.8" data-out="11.6" data-period="1.5" data-offset="0.5"/>
+<circle r="9" fill="#00c49a" filter="url(#g)" data-follow="#r2" data-in="6.8" data-out="11.6" data-period="1.5" data-offset="0"/><circle r="5" fill="#eafff9" data-follow="#r2" data-in="6.8" data-out="11.6" data-period="1.5" data-offset="0"/>
+<circle r="9" fill="#00c49a" filter="url(#g)" data-follow="#r2" data-in="6.8" data-out="11.6" data-period="1.5" data-offset="0.5"/><circle r="5" fill="#eafff9" data-follow="#r2" data-in="6.8" data-out="11.6" data-period="1.5" data-offset="0.5"/>
+<circle r="9" fill="#00c49a" filter="url(#g)" data-follow="#r3" data-in="6.8" data-out="11.6" data-period="1.5" data-offset="0"/><circle r="5" fill="#eafff9" data-follow="#r3" data-in="6.8" data-out="11.6" data-period="1.5" data-offset="0"/>
+<circle r="9" fill="#00c49a" filter="url(#g)" data-follow="#r3" data-in="6.8" data-out="11.6" data-period="1.5" data-offset="0.5"/><circle r="5" fill="#eafff9" data-follow="#r3" data-in="6.8" data-out="11.6" data-period="1.5" data-offset="0.5"/>
+<circle r="9" fill="#00c49a" filter="url(#g)" data-follow="#r4" data-in="6.8" data-out="11.6" data-period="1.5" data-offset="0"/><circle r="5" fill="#eafff9" data-follow="#r4" data-in="6.8" data-out="11.6" data-period="1.5" data-offset="0"/>
+<circle r="9" fill="#00c49a" filter="url(#g)" data-follow="#r4" data-in="6.8" data-out="11.6" data-period="1.5" data-offset="0.5"/><circle r="5" fill="#eafff9" data-follow="#r4" data-in="6.8" data-out="11.6" data-period="1.5" data-offset="0.5"/>
+</svg>
+<div class="ag" style="left:115px;top:271px" data-in="0.6" data-fx="left"><div class="ic" style="background:rgba(51,140,237,.16)">🔐</div><div><b>Identity agent</b><span>logins · password · account</span></div></div>
+<div class="ag" style="left:1475px;top:271px" data-in="0.8" data-fx="right"><div class="ic" style="background:rgba(139,124,246,.16)">📱</div><div><b>Device agent</b><span>new phones · browsers</span></div></div>
+<div class="ag" style="left:115px;top:701px" data-in="1.0" data-fx="left"><div class="ic" style="background:rgba(226,77,139,.16)">🎧</div><div><b>Support agent</b><span>calls · chats · what was said</span></div></div>
+<div class="ag" style="left:1475px;top:701px" data-in="1.2" data-fx="right"><div class="ic" style="background:rgba(0,168,136,.16)">💸</div><div><b>Payments agent</b><span>payees · transfers</span></div></div>
+<div class="hub" data-in="0.4" data-fx="zoom" data-dur="0.8"><div class="k">MEKO · CASE FILE</div><div class="t">acct_0081</div>
+ <div class="line" data-in="3.2" data-fx="left">📱 device agent: new device · 0.67</div>
+ <div class="line" data-in="4.6" data-fx="left">🔐 identity agent: login from it · 0.01</div></div>
+<div class="verdict" data-in="11.8" data-fx="pop" data-dur="0.7"><span class="chip" style="font-size:30px;padding:14px 26px;color:#fff;background:#2a1215;border-color:var(--red)">alone 1% &nbsp;→&nbsp; with the case file <b style="color:var(--red)">&nbsp;96% · FREEZE</b></span></div>
+<div class="cap" data-in="1.6" data-out="6.6"><div class="bar"></div><div class="txt">Every agent files what it sees into <b>one Meko case file per account</b>.</div></div>
+<div class="cap" data-in="6.8" data-out="11.6"><div class="bar"></div><div class="txt">Before deciding, every agent <b>reads what the others already saw</b>.</div></div>
+<div class="cap" data-in="11.8"><div class="bar"></div><div class="txt">A login that looked harmless alone becomes a <b>clear takeover</b>, stopped before the attacker gets in.</div></div>
+</div><script>window.DURATION=17;</script></body></html>

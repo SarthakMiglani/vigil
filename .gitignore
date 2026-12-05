@@ -13,3 +13,8 @@ out/*
 !out/evaluation.json
 !out/cloud_metrics.json
 !out/cloud_selflearning.json
+
+# demo video: rendered output, voice reference and portal screenshots stay local
+video/build/
+video/assets/meko/
+.tts/
